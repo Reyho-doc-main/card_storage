@@ -141,7 +141,7 @@ select{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--l
 .card.target{outline:3px solid #ff6b6b;cursor:crosshair;animation:pulse .9s infinite}
 @keyframes pulse{50%{box-shadow:0 0 22px 4px rgba(255,107,107,.8)}}
 .panel.target{border-color:#ff6b6b;box-shadow:0 0 22px rgba(255,107,107,.7);cursor:crosshair;animation:pulse .9s infinite}
-.badge.chip{right:-6px;bottom:-8px;background:#222;font-size:13px}.badge.chip.up{background:#0a6;border-color:#8fe}.badge.chip.down{background:#a22;border-color:#f99}
+.badge.statchip{right:-6px;bottom:-8px;background:#222;font-size:13px}.badge.statchip.up{background:#0a6;border-color:#8fe}.badge.statchip.down{background:#a22;border-color:#f99}.badge.statchip.mixed{background:#b8860b;border-color:#ffd23f}
 .badge.sil{right:-6px;top:22px}.badge.man{left:50%;top:-12px;transform:translateX(-50%);background:#b8860b;border-color:#ffd23f}
 .clockrow{margin-top:6px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--mut)}
 .clockrow.warn{color:#ff6b6b;animation:pulse .9s infinite}.clockrow .sk{letter-spacing:2px;font-size:11px}

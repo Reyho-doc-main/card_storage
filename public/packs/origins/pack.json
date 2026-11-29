@@ -1,0 +1,193 @@
+{
+ "packs": [
+  {
+   "name": "Origins",
+   "description": "Origins expansion",
+   "author": "DracoLove"
+  }
+ ],
+ "cards": [
+  {
+   "name": "Thorns",
+   "kind": "main",
+   "art": "main_Thorns.webp",
+   "img": "main_Thorns.webp",
+   "key": "main_thorns",
+   "type": "arts",
+   "text": "Instant: Until the start of your next turn, the first time you would lose HP, deal 3 damage to your opponent instead.",
+   "cost": 2,
+   "cls": "Guard",
+   "faction": "Iberia"
+  },
+  {
+   "name": "Siege",
+   "kind": "main",
+   "art": "main_Siege.webp",
+   "img": "main_Siege.webp",
+   "key": "main_siege",
+   "type": "unit",
+   "text": "Manual: Equip\nAuto: When this card Equips one or more operators, refresh the [Manual] abilities of those cards.",
+   "cost": 4,
+   "atk": 3,
+   "dfn": 3,
+   "range": "Short",
+   "cls": "Vanguard",
+   "faction": "Victoria"
+  },
+  {
+   "name": "The Sarcophagus",
+   "kind": "location",
+   "art": "location_TheSarcophagus.webp",
+   "img": "location_TheSarcophagus.webp",
+   "key": "location_thesarcophagus",
+   "type": "location",
+   "text": "Passive: Before either player draws cards at the start of the game, both players Neutralise 5 cards from the main deck.\nActive: 4 DP: Target any of your cards on the field and put it to sleep until your next turn."
+  },
+  {
+   "name": "Perfumer",
+   "kind": "main",
+   "art": "main_Perfumer.webp",
+   "img": "main_Perfumer.webp",
+   "key": "main_perfumer",
+   "type": "arts",
+   "text": "Instant: Both players heal 3 HP, then if one player has less HP than the other, that player may Rescue a Medic card.",
+   "cost": 2,
+   "cls": "Medic"
+  },
+  {
+   "name": "Fang",
+   "kind": "main",
+   "art": "main_Fang.webp",
+   "img": "main_Fang.webp",
+   "key": "main_fang",
+   "type": "arts",
+   "text": "Auto: At the start of each of your turns, gain 2 DP.\nActive: Send this card to the graveyard, Rescue a Vanguard with DP cost same or lower then the countdown on this.",
+   "cost": 3,
+   "cls": "Vanguard",
+   "field": true,
+   "timer": 4
+  },
+  {
+   "name": "Nearl",
+   "kind": "main",
+   "art": "main_Nearl.webp",
+   "img": "main_Nearl.webp",
+   "key": "main_nearl",
+   "type": "unit",
+   "text": "Passive: Taunt.\nInstant: If your HP is 10 or less, heal 4 and this gains '[Passive] Cannot be targeted by operator effects'.",
+   "cost": 6,
+   "atk": 0,
+   "dfn": 6,
+   "range": "Short",
+   "cls": "Defender",
+   "faction": "Kazimierz"
+  },
+  {
+   "name": "Jessica",
+   "kind": "main",
+   "art": "main_Jessica.webp",
+   "img": "main_Jessica.webp",
+   "key": "main_jessica",
+   "type": "arts",
+   "text": "Instant: Equip this to a friendly operator.\nPassive: Whenever this card would be destroyed, instead unequip 'Jessica' from this card.",
+   "cost": 4,
+   "cls": "Sniper",
+   "faction": "Victoria"
+  },
+  {
+   "name": "Ama-10",
+   "kind": "main",
+   "art": "main_Ama10.webp",
+   "img": "main_Ama10.webp",
+   "key": "main_ama10",
+   "type": "unit",
+   "text": "Manual: Summon 'Mon3tr'.\nAuto: Whenever you also control ‘Mon3tr’, give it +2 DEF.",
+   "cost": 5,
+   "atk": 0,
+   "dfn": 5,
+   "range": "Medium",
+   "cls": "Medic"
+  },
+  {
+   "name": "Hibiscus",
+   "kind": "main",
+   "art": "main_Hibiscus.webp",
+   "img": "main_Hibiscus.webp",
+   "key": "main_hibiscus",
+   "type": "unit",
+   "text": "Instant: Rescue 'Lava'.\nAuto: When ‘Lava’ is played, Remember an operator with 3 DEF or less.",
+   "cost": 2,
+   "atk": 2,
+   "dfn": 3,
+   "range": "Medium",
+   "cls": "Medic"
+  },
+  {
+   "name": "Lava",
+   "kind": "main",
+   "art": "main_Lava.webp",
+   "img": "main_Lava.webp",
+   "key": "main_lava",
+   "type": "unit",
+   "text": "Instant: Rescue ‘Hibiscus’.\nAuto: When ‘Hibiscus’ is played, Destroy an enemy operator with 3 DEF or less.",
+   "cost": 2,
+   "atk": 3,
+   "dfn": 2,
+   "range": "Medium",
+   "cls": "Caster"
+  },
+  {
+   "name": "Hoshiguma",
+   "kind": "main",
+   "art": "main_Hoshiguma.webp",
+   "img": "main_Hoshiguma.webp",
+   "key": "main_hoshiguma",
+   "type": "arts",
+   "text": "Instant: Rescue a Defender.\nPassive: Cards in front of this have Taunt.",
+   "cost": 3,
+   "cls": "Defender",
+   "field": true,
+   "timer": 3
+  },
+  {
+   "name": "Mon3tr",
+   "kind": "extra",
+   "art": "extra_Mon3tr.webp",
+   "img": "extra_Mon3tr.webp",
+   "key": "extra_mon3tr",
+   "type": "summon",
+   "text": "Passive: Taunt.",
+   "cost": 5,
+   "atk": 5,
+   "dfn": 3,
+   "range": "Short",
+   "related": "Ama-10"
+  },
+  {
+   "name": "Exusiai",
+   "kind": "main",
+   "art": "main_Exusiai.webp",
+   "img": "main_Exusiai.webp",
+   "key": "main_exusiai",
+   "type": "arts",
+   "text": "Instant: Discard a card, then Remember a card of the same class.",
+   "cost": 2,
+   "cls": "Sniper",
+   "faction": "Laterano"
+  },
+  {
+   "name": "Reed",
+   "kind": "main",
+   "art": "main_Reed.webp",
+   "img": "main_Reed.webp",
+   "key": "main_reed",
+   "type": "unit",
+   "text": "Passive: Helidrop.\nAuto: Whenever an enemy operator is destroyed, gain 2 DP",
+   "cost": 3,
+   "atk": 4,
+   "dfn": 2,
+   "range": "Short",
+   "cls": "Vanguard"
+  }
+ ]
+}
