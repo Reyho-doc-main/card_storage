@@ -13,7 +13,8 @@ Also note: This game operates via a shared deck, and has no deckbuilding current
 ### Features & Mechanics
 * **Automated Rules:** All DP costs, Attack, and Defense values are calculated automatically during matches.
 * **Coded Card Abilities:** Abilities for all standard cards and select add-on packs are built into the engine.
-* **AI Opponent:** The 1v1 AI updates alongside major releases (minor bugs or suboptimal plays may occur between updates).
+* **AI Opponent:** The 1v1 AI updates alongside major releases (minor bugs or suboptimal plays may occur between updates). Find it under the advanced dropdown in a room. (3 levels, hard, medium and easy).
+* **Custom add-on card packs:**Multiple card packs from different authors apart from Eha are featured here, some implemented in full. 
 
 ## Feedback & Bugs
 Found a bug? Report it in **Eha's official Discord server** or open an issue directly in this repository.
