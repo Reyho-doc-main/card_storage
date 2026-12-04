@@ -10,6 +10,10 @@
   const TILE_BLOCKED = /cannot play a card on that tile/i;   // the server's refusal text for a tile an enemy effect blocks
   const DEFAULT_MAX_HP = 20;   // engine.js START_HP: the HP cap (and starting HP) when a room does not say otherwise (test/hp_rule.js checks it)
   const D_SLOT = 18, D_HAND = 6, NS = N_SCALARS + SET_BUCKETS, NA = 29, NAI = 9;
+  /* Synergy features of every action (see encodeActions): how the card an action is about fits the board, the hand, the Locations and the enemy. They are NOT part of the
+     layout key: the network reads them through extra tensors that start at zero, so models trained before them load and play exactly as before. */
+  const NSYN = 12, REL_HELPS = 1, REL_FETCH = 2, REL_COUNTER = 4, REL_HURTS = 8, REL_FAMILY = 16;
+  const popcount = x => { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
   const T = { END: 0, PLAY: 1, ATTACK: 2, MANUAL: 3, ACTIVE: 4, LOCATION: 5, MULLIGAN: 6, PCARD: 7, PCHOICE: 8, PDONE: 9, PNUM: 10, START: 11 };
   const NTYPES = 12;
   const RANGE = { Short: 0, Medium: 1, Long: 2 };
@@ -34,7 +38,7 @@
     const asleep = (view.st && view.st.asleep) || [];
     let blockers = 0;
     for (let i = 0; i < FRONT; i++) { const z = view.zones[`front${opp}_${i}`]; if (z && z.ids && z.ids.length && !asleep.includes(z.ids[0])) blockers++; }
-    return st.r === 'Medium' && blockers ? Math.floor(a / 2) : a;   // engine.js: Medium range halves the damage to the player, rounded down, when an enemy front-row card can block (test/damage_rule.js checks this against the engine)
+    return st.r === 'Medium' && blockers ? Math.ceil(a / 2) : a;   // engine.js: Medium range halves the damage to the player, rounded UP (rulebook: Decimal Operations), when an enemy front-row card can block (test/damage_rule.js checks this against the engine)
   }
 
   /* With probability `variety` a Location pick is replaced by a uniformly random one, so no single Location is always chosen.
@@ -54,10 +58,23 @@
     const idxByKey = new Map(meta.keys.map((k, i) => [k, i + 1])), ignoredSettings = new Set(meta.ignoredSettings || ['idle', 'board']);
     const typeOf = meta.types;
     const mainIdx = [], extraIdx = [];
+
+    /* Card-to-card relations, from the card analysis in meta.relations (cardinfo.js): rel[a * NC + b] holds bits "a helps b", "a fetches b", "a counters b", "a hurts b", "same faction".
+       A meta without relations (an old web package) just has none: every synergy feature is then 0. */
+    const rel = new Uint8Array(NC * NC), R = meta.relations, prov = new Int32Array(NC), want = new Int32Array(NC);
+    if (R) {
+      const inCat = R.catNames.map(() => []);
+      R.cats.forEach((list, i) => { for (const c of list) inCat[c].push(i); });
+      const link = (from, relType, to) => { if (from === to || !from || !to) return; if (relType === 4) rel[to * NC + from] |= REL_HELPS; else rel[from * NC + to] |= [REL_HELPS, REL_FETCH, REL_COUNTER, REL_HURTS][relType]; };
+      for (const [from, relType, c] of R.edges) for (const to of inCat[c]) link(from, relType, to);
+      for (const [from, relType, to] of R.nameEdges) link(from, relType, to);
+      for (let a = 1; a < NC; a++) for (let b = 1; b < NC; b++) if (a !== b && R.fam[a] && R.fam[a] === R.fam[b]) rel[a * NC + b] |= REL_FAMILY;
+      for (let i = 1; i < NC; i++) { prov[i] = R.prov[i] | 0; want[i] = R.want[i] | 0; }
+    }
     meta.kinds.forEach((k, i) => { if (k === 'main') mainIdx.push(i); else if (k === 'extra') extraIdx.push(i); });
 
     const L = {
-      FEATURE_VERSION, NC, W, S, FRONT, BACK, BOARD, EQ, HAND, SETS, TXT_N, D_SLOT, D_HAND, NS, NA, NAI, NTYPES, MULL_MAX,
+      FEATURE_VERSION, NC, W, S, FRONT, BACK, BOARD, EQ, HAND, SETS, TXT_N, D_SLOT, D_HAND, NS, NA, NAI, NSYN, NTYPES, MULL_MAX,
       I_SLOT: 0, I_EQ: BOARD, I_HAND: BOARD + BOARD * EQ, I_LOC: BOARD + BOARD * EQ + HAND, I_TITLE: BOARD + BOARD * EQ + HAND + 2,
       I_SETS: BOARD + BOARD * EQ + HAND + 3, NI: BOARD + BOARD * EQ + HAND + 3 + SETS * W,
       F_SLOT: 0, F_HAND: BOARD * D_SLOT, F_SCAL: BOARD * D_SLOT + HAND * D_HAND, NF: BOARD * D_SLOT + HAND * D_HAND + NS,
@@ -177,6 +194,9 @@
       } else if (view.phase === 'mulligan') {
         if (!view.mull || view.mull.done[you]) return null;
         kind = 'mulligan'; actions = mulliganActions(view);
+      } else if (view.phase === 'setup') {   // a Location's choice before the first draw (The Sarcophagus)
+        if (!view.prompt) return null;
+        kind = 'prompt'; actions = promptActions(view, ctx);
       } else if (view.phase === 'playing') {
         if (view.prompt) { kind = 'prompt'; actions = promptActions(view, ctx); }
         else if (view.waiting || view.turn.p !== you) return null;
@@ -259,7 +279,7 @@
       for (let i = 0; i < N_SCALARS; i++) F[sc + i] = vals[i];
       /* every setting other than the idle timer is a "key=value" fact; two hashes per fact keep collisions between facts rare */
       for (const [k, v] of Object.entries(view.settings || {})) {
-        if (ignoredSettings.has(k) || Array.isArray(v)) continue;   // list settings (add-on card packs) are not facts the AI was trained on
+        if (ignoredSettings.has(k) || Array.isArray(v) || v === undefined || v === null) continue;   // list settings (add-on card packs) are not facts the AI was trained on; an unset one (the engine keeps `excluded: undefined`) vanishes in JSON, so the live bot never sees it and training must not either
         const fact = k + '=' + v;
         F[sc + N_SCALARS + hash32(fact, 0x811c9dc5) % SET_BUCKETS] = 1; F[sc + N_SCALARS + hash32(fact, 0x9747b28c) % SET_BUCKETS] = 1;
       }
@@ -267,9 +287,40 @@
       return { i: I, f: F };
     }
 
-    /* Features of every legal action, packed row by row: ints [type, src, tgt, txt, set x5], floats [NA] */
+    /* What the card an action is about has to do with the cards around it. All 0 when the card table has no relations. Values are small counts scaled to [0, 1] (the Location terms are -1..1). */
+    function synergyContext(view) {
+      const you = view.you, opp = 1 - you, mine = [], theirs = [], hand = [], gy = [];
+      for (const [seat, out] of [[you, mine], [opp, theirs]]) for (const [row, n] of [['front', FRONT], ['back', BACK]]) for (let i = 0; i < n; i++) {
+        const z = view.zones[`${row}${seat}_${i}`]; if (z && z.ids && z.ids.length) out.push({ id: z.ids[0], idx: idxOfCard(view, z.ids[0]) });
+      }
+      for (const id of view.zones['hand' + you].ids) hand.push({ id, idx: idxOfCard(view, id) });
+      for (const id of (view.zones['gy' + you] && view.zones['gy' + you].ids) || []) gy.push(idxOfCard(view, id));
+      const locMe = ((view.zones['loc' + you] && view.zones['loc' + you].ids) || [])[0], locOpp = ((view.zones['loc' + opp] && view.zones['loc' + opp].ids) || [])[0];
+      return { mine, theirs, hand, gy, locMe: locMe ? idxOfCard(view, locMe) : 0, locOpp: locOpp ? idxOfCard(view, locOpp) : 0 };
+    }
+
+    /* the 12 synergy features of card `x` (index) acting from `self` (the id of the acting card, so that it does not count itself) */
+    function synergyOf(sc, x, selfId, out, o, target) {
+      if (!x || !R) return;
+      const r = (a, b) => rel[a * NC + b], either = (a, b, m) => ((r(a, b) | r(b, a)) & m) !== 0;
+      let provNow = sc.locMe ? prov[sc.locMe] : 0, wantNow = 0, helpB = 0, helpH = 0, fetchGy = 0, counters = 0, threatened = 0, conflict = 0, family = 0;
+      for (const c of sc.mine) { if (c.id === selfId || !c.idx) continue; provNow |= prov[c.idx]; wantNow |= want[c.idx]; if (either(x, c.idx, REL_HELPS)) helpB++; if (either(x, c.idx, REL_HURTS)) conflict++; if (r(x, c.idx) & REL_FAMILY) family++; }
+      for (const c of sc.hand) { if (c.id === selfId || !c.idx) continue; provNow |= prov[c.idx]; wantNow |= want[c.idx]; if (either(x, c.idx, REL_HELPS)) helpH++; if (either(x, c.idx, REL_HURTS)) conflict++; }
+      for (const c of sc.gy) if (c && r(x, c) & REL_FETCH) fetchGy++;
+      for (const c of sc.theirs) { if (!c.idx) continue; if (r(x, c.idx) & REL_COUNTER) counters++; if (r(c.idx, x) & (REL_COUNTER | REL_HURTS)) threatened++; }
+      const k = v => Math.min(v, 3) / 3, w = want[x], p = prov[x];
+      out[o] = k(helpB); out[o + 1] = k(helpH); out[o + 2] = k(fetchGy); out[o + 3] = k(counters); out[o + 4] = k(threatened); out[o + 5] = k(conflict);
+      if (sc.locMe) { const b = r(sc.locMe, x); out[o + 6] = b & (REL_HELPS | REL_FETCH) ? 1 : b & REL_HURTS ? -1 : b & REL_FAMILY ? 0.5 : 0; }
+      if (sc.locOpp) out[o + 7] = r(sc.locOpp, x) & (REL_COUNTER | REL_HURTS) ? -1 : r(x, sc.locOpp) & REL_COUNTER ? 1 : 0;
+      out[o + 8] = k(family);
+      out[o + 9] = w ? popcount(w & provNow) / popcount(w) : 0;
+      out[o + 10] = p ? popcount(p & wantNow) / popcount(p) : 0;
+      if (target) out[o + 11] = (r(x, target) & REL_COUNTER ? 1 : 0) - (r(target, x) & REL_COUNTER ? 1 : 0);
+    }
+
+    /* Features of every legal action, packed row by row: ints [type, src, tgt, txt, set x5], floats [NA], synergy floats [NSYN] (returned as `s`) */
     function encodeActions(view, dec, ctx) {
-      const you = view.you, opp = 1 - you, n = dec.actions.length, I = new Int32Array(n * NAI), F = new Float32Array(n * NA);
+      const you = view.you, opp = 1 - you, n = dec.actions.length, I = new Int32Array(n * NAI), F = new Float32Array(n * NA), SY = new Float32Array(n * NSYN), sc = R ? synergyContext(view) : null;
       const { where } = boardMap(view), stats = view.stats || {}, dp = n0(view.dp && view.dp[you]), oppHp = n0(view.hp && view.hp[opp]);
       const chosen = chosenOf(view, ctx), p = view.prompt;
       dec.actions.forEach((a, r) => {
@@ -322,8 +373,15 @@
         }
         I[io] = a.type; I[io + 1] = src; I[io + 2] = tgt; I[io + 3] = txt;
         for (let k = 0; k < MULL_MAX; k++) I[io + 4 + k] = set[k] || 0;
+        if (sc) {
+          if (a.type === T.MULLIGAN) {   // the cards that are kept: how well they work together
+            const kept = view.zones['hand' + you].ids.filter(id => !a.ids.includes(id)).map(id => idxOfCard(view, id)).filter(Boolean); let pairs = 0, linked = 0;
+            for (let x = 0; x < kept.length; x++) for (let y = x + 1; y < kept.length; y++) { pairs++; if ((rel[kept[x] * NC + kept[y]] | rel[kept[y] * NC + kept[x]]) & REL_HELPS) linked++; }
+            SY[r * NSYN + 1] = pairs ? Math.min(linked, 3) / 3 : 0;
+          } else if (src && (a.type === T.PLAY || a.type === T.ATTACK || a.type === T.MANUAL || a.type === T.ACTIVE || a.type === T.PCARD)) synergyOf(sc, src, a.id, SY, r * NSYN, a.type === T.ATTACK && tgt ? tgt : 0);
+        }
       });
-      return { i: I, f: F };
+      return { i: I, f: F, s: SY };
     }
 
     return { layout: L, decision, resolvePrompt, banRejected, encodeState, encodeActions, txtBucket };

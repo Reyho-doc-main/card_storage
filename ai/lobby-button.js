@@ -6,16 +6,13 @@
 (function () {
   'use strict';
   const SCRIPT = document.currentScript;   // null when the file is injected instead of loaded by a script tag
-  const SERVER_COPY = !!SCRIPT && new URL(SCRIPT.src, location.href).origin === location.origin;
-  const FLAG = '__TACG_AI_LOBBY_' + (SERVER_COPY ? 'SERVER' : 'PUBLIC') + '__', ID = SERVER_COPY ? 'lbAIBeta' : 'lbAI';   // both copies can run on one page: each keeps its own panel
+  const FLAG = '__TACG_AI_LOBBY__', ID = 'lbAI';
   if (window[FLAG]) return;
   window[FLAG] = true;
-  /* Two copies of this file can exist. The production one is hosted publicly (GitHub Pages) and offers the production AI in every room except rooms of the beta version.
-     The beta one is served by the game server itself, only to players with a beta session (the beta AI files sit next to it), and offers the beta AI in beta rooms only.
-     Nothing here names any beta file: the copy tells which one it is by where it was loaded from, and loads the models from its own folder. */
+  /* The AI plays the main game only: it is never offered in rooms of the beta version. The models are loaded from the folder this file was loaded from. */
   const BASE = window.TACG_AI_BASE || (SCRIPT ? SCRIPT.src.replace(/[^/]*$/, '') : '');
   const baseFor = () => BASE;
-  const offeredHere = () => { const beta = !!(S && S.version === 'beta'); return SERVER_COPY ? beta : !beta && window.TACG_AI_PROD !== false; };
+  const offeredHere = () => !(S && S.version === 'beta') && window.TACG_AI_PROD !== false;
   const STATUS = { loading: 'Loading AI…', waiting: 'AI is in the room', thinking: 'AI is playing…' };
 
   const STYLE = `
@@ -57,7 +54,7 @@
   });
   /* the AI scripts define globals (features, model, bot), so one page can only hold one version of them */
   const loadAll = base => {
-    if (window.__TACG_AI_SCRIPTS__ && window.__TACG_AI_SCRIPTS__ !== base) return Promise.reject(new Error('reload the page to switch between the production and the beta AI'));
+    if (window.__TACG_AI_SCRIPTS__ && window.__TACG_AI_SCRIPTS__ !== base) return Promise.reject(new Error('reload the page to load the AI again'));
     window.__TACG_AI_SCRIPTS__ = base; scriptsBase = base;
     return scriptsReady || (scriptsReady = load(base, 'features.js').then(() => load(base, 'model.js')).then(() => load(base, 'bot-client.js')).catch(e => { scriptsReady = null; scriptsBase = null; window.__TACG_AI_SCRIPTS__ = null; throw e; }));
   };
@@ -164,7 +161,7 @@
     const original = renderLobby;
     renderLobby = function () { original.apply(this, arguments); sync(); resume(); };
     setInterval(() => { if (bot && (!S || S.code !== botRoom || spec)) stopBot(); else resume(); }, 1000);
-    if (S) sync();   // the beta copy is injected after the room's first state arrived: show the panel now, not at the next re-render
+    if (S) sync();   // this file can be injected after the room's first state arrived: show the panel now, not at the next re-render
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install();
