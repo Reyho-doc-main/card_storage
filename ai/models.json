@@ -21,6 +21,15 @@
    "temperature": 0,
    "endBias": 0,
    "locationVariety": 0.5
+  },
+  {
+   "id": "extreme",
+   "label": "Extreme",
+   "temperature": 0,
+   "endBias": 0,
+   "locationVariety": 0.5,
+   "weightsFrom": "hard",
+   "serverSearch": true
   }
  ]
 }
