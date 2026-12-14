@@ -169,6 +169,34 @@
    "related": "Astgenne"
   },
   {
+   "name": "Star",
+   "kind": "extra",
+   "art": "extra_Star.webp",
+   "img": "extra_Star.webp",
+   "key": "extra_star",
+   "type": "summon",
+   "text": "Auto: When removed from the field, take 2 damage.",
+   "cost": 2,
+   "atk": 0,
+   "dfn": 0,
+   "range": "Short",
+   "related": "Astgenne"
+  },
+  {
+   "name": "Star",
+   "kind": "extra",
+   "art": "extra_Star.webp",
+   "img": "extra_Star.webp",
+   "key": "extra_star",
+   "type": "summon",
+   "text": "Auto: When removed from the field, take 2 damage.",
+   "cost": 2,
+   "atk": 0,
+   "dfn": 0,
+   "range": "Short",
+   "related": "Astgenne"
+  },
+  {
    "name": "Phantom in the Mirror",
    "kind": "extra",
    "art": "extra_PhantomintheMirror.webp",
