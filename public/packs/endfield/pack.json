@@ -253,5 +253,11 @@
    "text": "Passive: Cards which can be played on the back row cost 1 less DP to deploy.\nActive: 1 DP: Target a friendly card with a countdown. You may either reduce its countdown by 1 or increase its countdown by 1. If this is the first time this turn activating this ability, you may choose to activate this ability again immediately. (still need to pay costs)",
    "faction": "Endfield"
   }
+ ],
+ "help": [
+  {
+   "name": "Keywords: Endfield Expansion",
+   "art": "help_Keywords.webp"
+  }
  ]
 }
