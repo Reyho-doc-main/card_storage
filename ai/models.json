@@ -33,7 +33,7 @@
    "serverSearch": true,
    "hostOnly": true,
    "boost": true,
-   "note": "Thinks longer when the server is quiet."
+   "note": "Thinks longer."
   }
  ]
 }
