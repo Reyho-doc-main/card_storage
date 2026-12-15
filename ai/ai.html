@@ -49,9 +49,12 @@
   <input id="room" maxlength="4" autocomplete="off" spellcheck="false" placeholder="ABCD">
   <label for="level">Difficulty</label>
   <select id="level"></select>
+  <p id="levelNote" hidden style="margin: 8px 0 0; font: 400 12px/1.4 var(--body); color: var(--muted);">Extreme is started from the game\u2019s own lobby (Advanced, Play against AI), not from this page: the server only helps an AI that was started by the host.</p>
   <button id="go">Join as AI</button>
   <div id="status" aria-live="polite"></div>
 </main>
+<script src="cardfacts.js"></script>
+<script src="tactics.js"></script>
 <script src="features.js"></script>
 <script src="model.js"></script>
 <script src="bot-client.js"></script>
@@ -74,7 +77,7 @@
   }
   $('go').addEventListener('click', toggle);
   fetch('models.json').then(r => r.json()).then(j => {
-    for (const l of j.levels) { const o = document.createElement('option'); o.value = l.id; o.textContent = l.label; $('level').appendChild(o); }
+    for (const l of j.levels) { if (l.hostOnly) { $('levelNote').hidden = false; continue; } const o = document.createElement('option'); o.value = l.id; o.textContent = l.label; $('level').appendChild(o); }
     $('level').value = q.get('level') || j.default;
     if (q.get('room') && q.get('server')) toggle();
   }).catch(() => setStatus('error', 'Could not load models.json'));

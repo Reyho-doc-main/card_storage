@@ -1,15 +1,17 @@
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.TACGFeatures = factory();
-})(typeof self !== 'undefined' ? self : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./tactics'));
+  else root.TACGFeatures = factory(root.TACGTactics);   // the page loads cardfacts.js, tactics.js and then this file
+})(typeof self !== 'undefined' ? self : this, function (Tactics) {
   'use strict';
 
   const FRONT = 4, BACK = 2, BOARD = 2 * (FRONT + BACK), EQ = 3, HAND = 12, SETS = 6, TXT_N = 128, MULL_MAX = 5, NUM_CHOICES = 12;
-  const FEATURE_VERSION = 3;   // bump whenever the meaning of any feature changes, so old weights are refused instead of misread
+  /* 4: the tactics inputs (NTS state / NTA action numbers from tactics.js: lethal, Helidrop, Equip, Masquerade, Don, Rhodes Island, Delphine) and action targets everywhere they make sense (a play knows the card
+     opposite its tile, a prompt knows the card that asked it, a Masquerade choice knows the card it offers). Models of version 3 are carried over by tools/upgrade_models.js. */
+  const FEATURE_VERSION = 4;   // bump whenever the meaning of any feature changes, so old weights are refused instead of misread
   const SET_BUCKETS = 32, N_SCALARS = 32;
   const TILE_BLOCKED = /cannot play a card on that tile/i;   // the server's refusal text for a tile an enemy effect blocks
   const DEFAULT_MAX_HP = 20;   // engine.js START_HP: the HP cap (and starting HP) when a room does not say otherwise (test/hp_rule.js checks it)
-  const D_SLOT = 18, D_HAND = 6, NS = N_SCALARS + SET_BUCKETS, NA = 29, NAI = 9;
+  const D_SLOT = 18, D_HAND = 6, NS = N_SCALARS + SET_BUCKETS, NA = 29, NAI = 9, NTS = Tactics.NTS, NTA = Tactics.NTA;
   /* Synergy features of every action (see encodeActions): how the card an action is about fits the board, the hand, the Locations and the enemy. They are NOT part of the
      layout key: the network reads them through extra tensors that start at zero, so models trained before them load and play exactly as before. */
   const NSYN = 12, REL_HELPS = 1, REL_FETCH = 2, REL_COUNTER = 4, REL_HURTS = 8, REL_FAMILY = 16;
@@ -71,16 +73,29 @@
       for (let a = 1; a < NC; a++) for (let b = 1; b < NC; b++) if (a !== b && R.fam[a] && R.fam[a] === R.fam[b]) rel[a * NC + b] |= REL_FAMILY;
       for (let i = 1; i < NC; i++) { prov[i] = R.prov[i] | 0; want[i] = R.want[i] | 0; }
     }
-    meta.kinds.forEach((k, i) => { if (k === 'main') mainIdx.push(i); else if (k === 'extra') extraIdx.push(i); });
+    /* the cards a game can hold: the base cards, plus those of the add-on packs the game was started with (view.settings.packs). A pack card of the table is never
+       "unseen" in a game without its pack, so a game without packs is encoded exactly as by a table without pack cards. */
+    const packMain = new Map(), packExtra = new Map(), packOf = key => { const m = /^pack_([a-z0-9][a-z0-9-]{0,39})_/.exec(key); return m ? m[1] : null; };
+    meta.kinds.forEach((k, i) => {
+      const p = i ? packOf(meta.keys[i - 1]) : null, into = (base, byPack) => (p ? (byPack.get(p) || byPack.set(p, []).get(p)) : base).push(i);
+      if (k === 'main') into(mainIdx, packMain); else if (k === 'extra') into(extraIdx, packExtra);
+    });
+    const inGame = (view, base, byPack) => {
+      const ids = view.settings && Array.isArray(view.settings.packs) ? view.settings.packs : [];
+      return ids.length && byPack.size ? base.concat(...ids.map(id => byPack.get(id) || [])) : base;
+    };
 
     const L = {
-      FEATURE_VERSION, NC, W, S, FRONT, BACK, BOARD, EQ, HAND, SETS, TXT_N, D_SLOT, D_HAND, NS, NA, NAI, NSYN, NTYPES, MULL_MAX,
+      FEATURE_VERSION, NC, W, S, FRONT, BACK, BOARD, EQ, HAND, SETS, TXT_N, D_SLOT, D_HAND, NS, NA, NAI, NSYN, NTS, NTA, NTYPES, MULL_MAX,
       I_SLOT: 0, I_EQ: BOARD, I_HAND: BOARD + BOARD * EQ, I_LOC: BOARD + BOARD * EQ + HAND, I_TITLE: BOARD + BOARD * EQ + HAND + 2,
       I_SETS: BOARD + BOARD * EQ + HAND + 3, NI: BOARD + BOARD * EQ + HAND + 3 + SETS * W,
       F_SLOT: 0, F_HAND: BOARD * D_SLOT, F_SCAL: BOARD * D_SLOT + HAND * D_HAND, NF: BOARD * D_SLOT + HAND * D_HAND + NS,
     };
 
     const idxOfCard = (view, id) => { const c = view.cards && view.cards[id]; return c ? idxByKey.get(c.key) || 0 : 0; };
+    const tactics = Tactics.create(meta, { damageToPlayer });   // what the moves are worth (lethal, Helidrop, Equip ...); inputs of the network next to the raw board
+    /* the card standing opposite front tile `slot` of `seat` (the lane an attack from there would face), as a card index; 0 when the lane is empty */
+    const laneCard = (view, seat, slot) => { const z = view.zones[`front${seat}_${3 - slot}`]; return z && z.ids.length ? idxOfCard(view, z.ids[0]) : 0; };
     const idxOfOption = (view, o) => {
       const c = view.cards && view.cards[o.id];
       if (c && idxByKey.has(c.key)) return idxByKey.get(c.key);
@@ -121,7 +136,7 @@
         for (const o of p.options) if (!chosen.includes(o.id)) out.push({ type: T.PCARD, pick: o.id, option: o });
         if (chosen.length >= p.min && chosen.length < p.max) out.push({ type: T.PDONE });
       } else if (p.kind === 'choice') {
-        p.options.forEach((o, pos) => out.push({ type: T.PCHOICE, msg: { t: 'choose', pid: p.id, ans: [o.value] }, label: o.label, pos, n: p.options.length }));
+        p.options.forEach((o, pos) => out.push({ type: T.PCHOICE, msg: { t: 'choose', pid: p.id, ans: [o.value] }, label: o.label, value: o.value, pos, n: p.options.length }));
       } else {
         const span = p.max - p.min, step = Math.max(1, Math.ceil(span / (NUM_CHOICES - 1)));
         const values = []; for (let v = p.min; v <= p.max; v += step) values.push(v);
@@ -257,14 +272,15 @@
       for (const id in view.cards) { const i = idxOfCard(view, id); if (i) seen[i] = 1; }
       const pile = z => ((view.zones[z] && view.zones[z].ids) || []).map(id => idxOfCard(view, id));
       setBits(0, pile('gy' + you)); setBits(1, pile('gy' + opp)); setBits(2, pile('neut' + you)); setBits(3, pile('neut' + opp));
-      setBits(4, mainIdx.filter(i => !seen[i])); setBits(5, extraIdx.filter(i => !seen[i]));
+      const mains = inGame(view, mainIdx, packMain), extras = inGame(view, extraIdx, packExtra);
+      setBits(4, mains.filter(i => !seen[i])); setBits(5, extras.filter(i => !seen[i]));
       I[L.I_LOC] = pile('loc' + you)[0] || 0; I[L.I_LOC + 1] = pile('loc' + opp)[0] || 0;
 
       const p = view.prompt, chosen = chosenOf(view, ctx), sc = L.F_SCAL;
       const count = z => (view.zones[z] && (view.zones[z].ids ? view.zones[z].ids.length : view.zones[z].n)) || 0;
       const side = (seat, row, n) => { let c = 0; for (let i = 0; i < n; i++) if (count(`${row}${seat}_${i}`)) c++; return c; };
       const hp = view.hp || [0, 0], hpMe = n0(hp[you]), hpOpp = n0(hp[opp]);
-      const unseen = mainIdx.filter(i => !seen[i]).length;
+      const unseen = mains.filter(i => !seen[i]).length;
       const vals = [
         hpMe / 30, hpOpp / 30, (hpMe - hpOpp) / 30, roomMaxHp(view) / 30, dp / 10, Math.min(n0(turn.n) / 40, 1.5),
         view.turn && view.turn.p === you ? 1 : 0, view.phase === 'playing' ? 1 : 0, view.phase === 'location' ? 1 : 0, view.phase === 'mulligan' ? 1 : 0,
@@ -284,7 +300,7 @@
         F[sc + N_SCALARS + hash32(fact, 0x811c9dc5) % SET_BUCKETS] = 1; F[sc + N_SCALARS + hash32(fact, 0x9747b28c) % SET_BUCKETS] = 1;
       }
       I[L.I_TITLE] = p ? txtBucket(p.title) : 0;
-      return { i: I, f: F };
+      return { i: I, f: F, x: tactics.stateFeatures(view) };
     }
 
     /* What the card an action is about has to do with the cards around it. All 0 when the card table has no relations. Values are small counts scaled to [0, 1] (the Location terms are -1..1). */
@@ -320,7 +336,7 @@
 
     /* Features of every legal action, packed row by row: ints [type, src, tgt, txt, set x5], floats [NA], synergy floats [NSYN] (returned as `s`) */
     function encodeActions(view, dec, ctx) {
-      const you = view.you, opp = 1 - you, n = dec.actions.length, I = new Int32Array(n * NAI), F = new Float32Array(n * NA), SY = new Float32Array(n * NSYN), sc = R ? synergyContext(view) : null;
+      const you = view.you, opp = 1 - you, n = dec.actions.length, I = new Int32Array(n * NAI), F = new Float32Array(n * NA), SY = new Float32Array(n * NSYN), X = new Float32Array(n * NTA), sc = R ? synergyContext(view) : null;
       const { where } = boardMap(view), stats = view.stats || {}, dp = n0(view.dp && view.dp[you]), oppHp = n0(view.hp && view.hp[opp]);
       const chosen = chosenOf(view, ctx), p = view.prompt;
       dec.actions.forEach((a, r) => {
@@ -331,7 +347,7 @@
           case T.PLAY: {
             src = idxOfCard(view, a.id); const paid = typeof a.paid === 'number' ? a.paid : 0;
             F[fo] = paid / 10; F[fo + 1] = clamp((dp - paid) / 10, 0, 2); F[fo + 28] = n0(a.hp) / 10;   // part of the cost can be paid in HP
-            if (a.tile >= 0) F[fo + 2 + a.tile] = 1;
+            if (a.tile >= 0) { F[fo + 2 + a.tile] = 1; tgt = laneCard(view, opp, a.tile); }   // the card this one would face across the table
             break;
           }
           case T.ATTACK: {
@@ -353,6 +369,7 @@
           }
           case T.MANUAL: case T.ACTIVE:
             src = idxOfCard(view, a.id); txt = txtBucket(a.ability.label);
+            { const w = where.get(a.id); if (w && w.side === 0 && w.row === 'front') tgt = laneCard(view, opp, w.slot); }
             F[fo] = n0(a.ability.cost) / 10; F[fo + 1] = clamp((dp - n0(a.ability.cost)) / 10, 0, 2);
             F[fo + 18] = Math.min(n0(a.ability.count), 3) / 3; F[fo + 19] = Math.min(n0(a.ability.i), 3) / 3;
             break;
@@ -360,17 +377,23 @@
           case T.MULLIGAN: set = a.ids.map(id => idxOfCard(view, id)); F[fo + 20] = a.ids.length / MULL_MAX; break;
           case T.PCARD:
             src = idxOfOption(view, a.option); F[fo + 22 + zoneGroup(view, a.option.zone)] = 1;
+            tgt = idxOfCard(view, Tactics.promptSrc(p));   // the card whose effect asked: an Equip prompt knows who equips
             set = chosen.map(id => { const o = p.options.find(x => x.id === id); return o ? idxOfOption(view, o) : 0; });
             F[fo + 21] = chosen.length / 5;
             break;
-          case T.PCHOICE: txt = txtBucket(a.label); F[fo + 20] = a.n > 1 ? a.pos / (a.n - 1) : 0; break;
-          case T.PNUM: F[fo + 20] = a.n > 1 ? a.pos / (a.n - 1) : 0; F[fo] = a.span ? (a.value - p.min) / a.span : 0; break;
+          case T.PCHOICE:
+            txt = txtBucket(a.label); F[fo + 20] = a.n > 1 ? a.pos / (a.n - 1) : 0;
+            if (typeof a.value === 'string' && view.cards && view.cards[a.value]) src = idxOfCard(view, a.value);   // a choice that names a card (a Masquerade card to play)
+            tgt = idxOfCard(view, Tactics.promptSrc(p));
+            break;
+          case T.PNUM: F[fo + 20] = a.n > 1 ? a.pos / (a.n - 1) : 0; F[fo] = a.span ? (a.value - p.min) / a.span : 0; tgt = idxOfCard(view, Tactics.promptSrc(p)); break;
           case T.PDONE:
             set = chosen.map(id => { const o = p.options.find(x => x.id === id); return o ? idxOfOption(view, o) : 0; });
             F[fo + 21] = chosen.length / 5;
             break;
           default: break;
         }
+        tactics.actionFeatures(view, a, T, X, r * NTA, p);
         I[io] = a.type; I[io + 1] = src; I[io + 2] = tgt; I[io + 3] = txt;
         for (let k = 0; k < MULL_MAX; k++) I[io + 4 + k] = set[k] || 0;
         if (sc) {
@@ -381,10 +404,25 @@
           } else if (src && (a.type === T.PLAY || a.type === T.ATTACK || a.type === T.MANUAL || a.type === T.ACTIVE || a.type === T.PCARD)) synergyOf(sc, src, a.id, SY, r * NSYN, a.type === T.ATTACK && tgt ? tgt : 0);
         }
       });
-      return { i: I, f: F, s: SY };
+      return { i: I, f: F, s: SY, x: X };
     }
 
-    return { layout: L, decision, resolvePrompt, banRejected, encodeState, encodeActions, txtBucket };
+    /* The moves of a main-phase decision that are worth trying for real whatever the network thinks of them (the Extreme search's candidate list is the network's top moves, and a network that has not
+       learned a combo scores its first step low): affordable Helidrop plays, equips and Helidrop grants, Masquerade-capable plays, a sweep (Delphine), and attacks that would win the game. */
+    function tacticalPicks(view, dec) {
+      const out = [];
+      if (!dec || dec.kind !== 'main' || !tactics.enabled) return out;
+      const snap = tactics.snapshot(view), B = tactics.bitsOf;
+      const { FACT } = Tactics;
+      dec.actions.forEach((a, i) => {
+        if (a.type === T.PLAY) { const b = B(idxOfCard(view, a.id)); if (b & (FACT.HELI | FACT.HELI_GRANT | FACT.EQUIP | FACT.EQUIP_ALL | FACT.MASQ | FACT.NEUT_FAC | FACT.DON)) out.push(i); }
+        else if (a.type === T.MANUAL || a.type === T.ACTIVE) { const l = String(a.ability.label || ''); if (/equip|helidrop|neutrali[sz]e all/i.test(l)) out.push(i); }
+        else if (a.type === T.ATTACK && a.target === 'P' && snap.oppHp > 0 && damageToPlayer(view, a.id) >= snap.oppHp) out.push(i);
+      });
+      return out;
+    }
+
+    return { layout: L, decision, resolvePrompt, banRejected, encodeState, encodeActions, txtBucket, tacticalPicks, tactics };
   }
 
   /* Loop guard. A repeatable ability that costs nothing (e.g. the Museum's "move a card") can be used any number of times, so an AI that finds it
@@ -424,5 +462,5 @@
     return { count(turnId, seat) { if (turnId !== turn) { turn = turnId; counts = [0, 0]; } return ++counts[seat]; } };
   }
 
-  return { create, createTurnGuard, createTurnCounter, endBias, MAX_FREE_REPEATS, txtBucket, damageToPlayer, varyLocation, roomMaxHp, DEFAULT_MAX_HP, T, NTYPES };
+  return { create, createTurnGuard, createTurnCounter, endBias, MAX_FREE_REPEATS, txtBucket, damageToPlayer, varyLocation, roomMaxHp, DEFAULT_MAX_HP, T, NTYPES, NTS, NTA };
 });

@@ -1,5 +1,6 @@
 {
  "default": "hard",
+ "packs": [],
  "levels": [
   {
    "id": "easy",
@@ -29,7 +30,10 @@
    "endBias": 0,
    "locationVariety": 0.5,
    "weightsFrom": "hard",
-   "serverSearch": true
+   "serverSearch": true,
+   "hostOnly": true,
+   "boost": true,
+   "note": "Thinks longer when the server is quiet."
   }
  ]
 }
