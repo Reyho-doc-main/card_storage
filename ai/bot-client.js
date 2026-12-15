@@ -114,7 +114,9 @@
     if (!WS) throw new Error('No WebSocket implementation available (use Node 22+ or a browser).');
     /* shown in the lobby: "AI (Medium)", from the level's label */
     const displayName = () => (policy && policy.level && policy.level.label ? `AI (${policy.level.label})` : 'AI');
-    const guard = Features.createTurnGuard();                    // keeps this bot from repeating a free ability over and over
+    if (!Features || !Model) throw new Error('The AI scripts did not load (features.js / model.js): reload the page.');
+    let guard;
+    try { guard = Features.createTurnGuard(); } catch { throw new Error('The AI could not start: one of its scripts failed to load.'); }                    // keeps this bot from repeating a free ability over and over
     let aiOn = false, hintWaiter = null;   // Extreme: the server said it may send hints; who is waiting for the hint of which position
     const hints = new Map();
     let boostOn = false, pool = null, positionWaiter = null;   // Boost: this computer searches (the page offers it with options.boost: { workerUrl, size, createWorker, onChange })
