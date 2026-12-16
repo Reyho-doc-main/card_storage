@@ -6,10 +6,10 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 .hidden{display:none!important}
 button{font:inherit;color:var(--txt);background:#23262e;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
-button:hover{background:#2e323c}
+@media (hover:hover){button:hover{background:#2e323c}}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.primary{background:var(--acc);color:#111;border-color:transparent;font-weight:700}
-button.primary:hover{filter:brightness(1.08)}
+@media (hover:hover){button.primary:hover{filter:brightness(1.08)}}
 input{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none;-webkit-user-select:text;user-select:text}
 input:focus{border-color:var(--acc)}
 .row{display:flex;gap:8px}
@@ -113,7 +113,7 @@ input:focus{border-color:var(--acc)}
 .grid{display:flex;flex-wrap:wrap;gap:10px;overflow-y:auto;padding:4px;justify-content:center;align-items:flex-start;align-content:flex-start}
 .gcard{position:relative;flex:0 0 auto;width:150px;height:auto;aspect-ratio:600/840;border-radius:8px;background:#000 center/100% 100%;border:2px solid transparent;cursor:pointer;transition:transform .12s}
 .gcard.land{width:230px;height:auto;aspect-ratio:840/600}
-.gcard:hover{transform:translateY(-4px)}
+@media (hover:hover){.gcard:hover{transform:translateY(-4px)}}
 .gcard.sel{border-color:var(--acc);box-shadow:0 0 16px rgba(255,210,63,.6)}
 .gcard.sel:after{content:"✓";position:absolute;top:4px;right:6px;background:var(--acc);color:#000;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:900}
 .gcard.dim{opacity:.6;cursor:default}
@@ -128,7 +128,7 @@ input:focus{border-color:var(--acc)}
 #menu{position:fixed;z-index:7000;background:#181a21;border:1px solid var(--line);border-radius:10px;padding:5px;min-width:200px;max-width:min(340px,calc(100vw - 16px));box-shadow:0 10px 36px #000c}
 #menu .mh{padding:5px 10px 6px;color:var(--mut);font-size:12px;border-bottom:1px solid var(--line);margin-bottom:4px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:7px 10px}
-#menu button:hover{background:#ffffff18}
+@media (hover:hover){#menu button:hover{background:#ffffff18}}
 #menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 
 .pcount{position:absolute;pointer-events:none!important;z-index:5;background:#000;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
@@ -139,7 +139,7 @@ select{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--l
 #promptOv{position:fixed;inset:0;z-index:6500;background:rgba(5,6,9,.78);display:grid;place-items:center}
 .card.playable{outline:2px solid #3ddc97;box-shadow:0 0 14px rgba(61,220,151,.55),0 3px 8px rgba(0,0,0,.55)}
 .card.unaffordable .face{filter:grayscale(.55) brightness(.62)}
-.card.unaffordable:hover .face{filter:none}
+@media (hover:hover){.card.unaffordable:hover .face{filter:none}}
 .card.target{outline:3px solid #ff6b6b;cursor:crosshair;animation:pulse .9s infinite}
 @keyframes pulse{50%{box-shadow:0 0 22px 4px rgba(255,107,107,.8)}}
 .panel.target{border-color:#ff6b6b;box-shadow:0 0 22px rgba(255,107,107,.7);cursor:crosshair;animation:pulse .9s infinite}
@@ -176,7 +176,7 @@ select{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--l
 /* pop-up polish */
 button:focus-visible,input:focus-visible,.gcard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.danger{background:#b42323;border-color:transparent;color:#fff;font-weight:700}
-button.danger:hover{background:#cf2f2f}
+@media (hover:hover){button.danger:hover{background:#cf2f2f}}
 .modal{animation:popin .14s ease-out}
 @keyframes popin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.modal{animation:none}.gcard{transition:none}}
@@ -207,13 +207,14 @@ button.danger:hover{background:#cf2f2f}
 .emo-tabs{display:flex;gap:2px;padding:0 6px 6px;border-bottom:1px solid var(--line)}
 .emo-tabs button,.emo-e{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:8px;line-height:1}
 .emo-tabs button{flex:1;padding:6px 0;font-size:16px;opacity:.55;border-bottom:2px solid transparent;border-radius:6px 6px 0 0}
-.emo-tabs button:hover{opacity:.9;background:#ffffff12}
+@media (hover:hover){.emo-tabs button:hover{opacity:.9;background:#ffffff12}}
 .emo-tabs button[aria-pressed=true]{opacity:1;border-bottom-color:var(--acc)}
 .emo-body{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 6px 6px;scrollbar-width:thin}
 .emo-sec h3{position:sticky;top:0;z-index:1;margin:0;padding:8px 4px 4px;background:#171920;color:var(--mut);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:1px}
 .emo-e{display:grid;place-items:center;aspect-ratio:1;font-size:22px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.emo-e:hover,.emo-e:focus-visible{background:#ffffff1f}
+.emo-e:focus-visible{background:#ffffff1f}
+@media (hover:hover){.emo-e:hover{background:#ffffff1f}}
 .emo-e:focus-visible,.emo-tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .emo-empty{padding:28px 8px;text-align:center;color:var(--mut)}
 .emo-foot{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-top:1px solid var(--line);color:var(--mut);background:#14151b}
@@ -346,12 +347,12 @@ body.compact #menu .mh{padding:3px 10px 4px}
 *{scrollbar-width:thin;scrollbar-color:#3a3f4b transparent}
 ::selection{background:rgba(255,210,63,.3)}
 button{background:linear-gradient(#272b34,#21242c);border-color:rgba(255,255,255,.14);transition:background .15s,border-color .15s,box-shadow .15s,transform .06s}
-button:not(:disabled):hover{background:linear-gradient(#30343e,#292d36);border-color:rgba(255,255,255,.26)}
+@media (hover:hover){button:not(:disabled):hover{background:linear-gradient(#30343e,#292d36);border-color:rgba(255,255,255,.26)}}
 button:not(:disabled):active{transform:translateY(1px)}
 button.primary{background:linear-gradient(#ffdd60,#ffd23f);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -8px var(--acc-glow)}
-button.primary:not(:disabled):hover{filter:none;background:linear-gradient(#ffe47d,#ffd84f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px -6px rgba(255,210,63,.55)}
+@media (hover:hover){button.primary:not(:disabled):hover{filter:none;background:linear-gradient(#ffe47d,#ffd84f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px -6px rgba(255,210,63,.55)}}
 button.accent{background:transparent;color:var(--acc);border-color:rgba(255,210,63,.55);font-weight:700}
-button.accent:not(:disabled):hover{background:rgba(255,210,63,.1);border-color:var(--acc)}
+@media (hover:hover){button.accent:not(:disabled):hover{background:rgba(255,210,63,.1);border-color:var(--acc)}}
 .row .accent{flex:1;padding:12px}
 input,select{background:#101217;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,210,63,.18)}
