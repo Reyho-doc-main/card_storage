@@ -356,6 +356,7 @@ button.accent{background:transparent;color:var(--acc);border-color:rgba(255,210,
 .row .accent{flex:1;padding:12px}
 input,select{background:#101217;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,210,63,.18)}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 
 .panel{border-radius:14px;background:linear-gradient(180deg,rgba(25,28,36,.95),rgba(14,15,20,.95));box-shadow:var(--shadow-1)}
 .panel.active{border-color:var(--acc);box-shadow:0 0 0 1px rgba(255,210,63,.45),0 0 30px -4px var(--acc-glow),var(--shadow-1)}
