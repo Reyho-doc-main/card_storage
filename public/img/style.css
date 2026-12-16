@@ -1,6 +1,6 @@
 :root{
   --bg:#0c0d10; --panel:rgba(12,13,17,.9); --line:rgba(255,255,255,.18); --txt:#eef0f4; --mut:#9aa1ad;
-  --acc:#ffd23f; --me:#3ddc97; --opp:#ff6b6b; --tile:rgba(10,12,18,.38);
+  --acc:#ffd23f; --me:#3ddc97; --opp:#ff6b6b; --tile:rgba(10,12,18,.62);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
@@ -20,7 +20,7 @@ input:focus{border-color:var(--acc)}
 /* stage */
 #app{position:fixed;inset:0;display:grid;place-items:center}
 #stage{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;background:#0d0e12;overflow:hidden;border-radius:6px}
-#boardbg{position:absolute;inset:0;background:center/100% 100% no-repeat;filter:saturate(.9) brightness(.62)}   /* the board image is set by app.js (the chosen board; this file may live on another host, so no relative url() here) */
+#boardbg{position:absolute;inset:0;background:center/100% 100% no-repeat;filter:saturate(.55) brightness(.38) blur(3px);scale:1.02}   /* the board image is set by app.js (the chosen board; this file may live on another host, so no relative url() here) */
 #boardbg.flip{transform:rotate(180deg)}
 #slots,#cards,#panels,#tools{position:absolute;inset:0}
 #slots,#panels,#tools{pointer-events:none}
@@ -28,7 +28,7 @@ input:focus{border-color:var(--acc)}
 .compact-only{display:none}
 .panel .tag .tn{display:none}
 
-.slot{position:absolute;border-radius:10px;background:var(--tile);border:2px solid rgba(255,255,255,.34);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:12px;letter-spacing:1.5px;text-align:center;font-weight:700;text-transform:uppercase}
+.slot{position:absolute;border-radius:10px;background:var(--tile);border:2px solid rgba(255,255,255,.34);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);display:grid;place-items:center;color:rgba(255,255,255,.8);font-size:12px;letter-spacing:1.5px;text-align:center;font-weight:700;text-transform:uppercase}
 .slot .glyph{font-size:26px;display:block;opacity:.8;letter-spacing:0}
 .slot.mine{border-color:rgba(61,220,151,.55)}
 .slot.theirs{border-color:rgba(255,107,107,.5)}
@@ -51,6 +51,9 @@ input:focus{border-color:var(--acc)}
 .badge{position:absolute;pointer-events:none;font-weight:800;font-size:13px;border-radius:999px;background:#000d;border:1px solid var(--line);padding:1px 7px;line-height:1.2}
 .badge.cd{right:-6px;top:-8px;background:#7a1fff;border-color:#c9a3ff;font-size:15px}
 .badge.eq{left:-6px;top:-8px;background:#0b6;border-color:#8fe}
+.turnhint{color:#ffd23f}   /* on the turn line, inside the panel (the panel's box is fixed: a line of its own landed on its border) */
+.badge.rangechip{left:50%;top:-9px;transform:translateX(-50%);white-space:nowrap;font-size:12px;background:#222}.badge.rangechip.up{background:#0a6;border-color:#8fe}.badge.rangechip.down{background:#a22;border-color:#f99}
+.badge.cost{left:3px;top:3px;background:#0d2a1b;border-color:#3ddc97;font-size:12px}
 .badge.zz{left:50%;top:44%;transform:translate(-50%,-50%);font-size:22px;background:#0009}
 .badge.sp{left:50%;bottom:6px;transform:translateX(-50%);background:#a33;border-color:#f99;font-size:11px}
 .badge.rev{left:3px;bottom:3px;background:#0a5;font-size:11px}
@@ -69,17 +72,17 @@ input:focus{border-color:var(--acc)}
 .stat .lbl{width:28px;color:var(--mut);font-weight:700;font-size:12px}
 .stat .val{min-width:56px;text-align:center;font-size:30px;font-weight:900;line-height:1;cursor:pointer;border-radius:6px;padding:2px 4px}
 @media (hover:hover){.stat .val:hover{background:#ffffff14}}
-.stat.hp .val{color:#ff6b6b}.stat.dp .val{color:#7db7ff;font-size:26px}
+.stat.hp .val{color:var(--txt)}.stat.hp .val.mid{color:#f5b942}.stat.hp .val.low{color:var(--opp)}.stat.dp .val{color:#7db7ff;font-size:26px}
 .stat button{padding:3px 8px;min-width:34px;font-weight:700}
 .turnbtn{width:100%;margin-top:6px;padding:10px;font-weight:800;font-size:15px}
 .turnnote{margin-top:6px;color:var(--mut);font-size:12px;text-align:center}
 
-#tools{left:10px;top:8px;width:300px;height:60px}
+#tools{left:10px;top:8px;width:330px;height:60px}   /* as wide as a panel: the eight buttons fit in two rows (at 300 "Leave" wrapped onto a third row, over the opponent's panel) */
 #tools .tb{display:flex;gap:6px;flex-wrap:wrap}
 #tools button{padding:5px 10px;font-size:13px;background:#14161cdd}
 
 /* sidebar */
-#sidebar{position:absolute;left:1336px;top:8px;width:256px;height:318px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+#sidebar{position:absolute;left:1366px;top:8px;width:226px;height:318px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 #sidebar .tabs{display:flex;border-bottom:1px solid var(--line)}
 #sidebar .tabs button{flex:1;border:0;border-radius:0;background:transparent;padding:6px;font-size:12px;color:var(--mut)}
 #sidebar .tabs button.on{color:var(--txt);background:#ffffff12}
@@ -96,8 +99,6 @@ input:focus{border-color:var(--acc)}
 /* banner / toast / preview */
 #banner{position:absolute;left:50%;top:372px;transform:translateX(-50%);z-index:3000;background:#000d;border:2px solid var(--acc);border-radius:14px;padding:12px 26px;font-size:20px;font-weight:800;pointer-events:none;text-align:center}
 #banner small{display:block;font-size:13px;color:var(--mut);font-weight:500}
-#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9000;background:#7a1c1c;border:1px solid #ff9a9a;border-radius:10px;padding:9px 16px;font-weight:600;box-shadow:0 6px 20px #000a;max-width:90vw}
-#toast.ok{background:#14532d;border-color:#86efac}
 #preview{position:fixed;z-index:8000;pointer-events:none;border-radius:12px;box-shadow:0 12px 40px #000c;border:1px solid #fff4;background:#000 center/100% 100% no-repeat}
 #conn button{margin:0 0 0 8px;padding:3px 10px}
 #conn{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#a16207;border-radius:999px;padding:6px 16px;z-index:9500;font-weight:700}
@@ -106,6 +107,7 @@ input:focus{border-color:var(--acc)}
 #overlay{position:fixed;inset:0;z-index:5000;background:rgba(5,6,9,.82);display:grid;place-items:center}
 .modal{background:#14161c;border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:96vw;max-height:94vh;display:flex;flex-direction:column;box-shadow:0 20px 70px #000}
 .modal h2{margin:0 0 4px;font-size:20px}
+.modal .copybox,.modal .numbox{width:100%;box-sizing:border-box}
 .modal .note{color:var(--mut);margin-bottom:12px}
 .modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .grid{display:flex;flex-wrap:wrap;gap:10px;overflow-y:auto;padding:4px;justify-content:center;align-items:flex-start;align-content:flex-start}
@@ -117,8 +119,8 @@ input:focus{border-color:var(--acc)}
 .gcard.dim{opacity:.6;cursor:default}
 .gcard .nm{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:11px;padding:2px 5px;border-radius:0 0 6px 6px;text-align:center}
 .search{margin-bottom:10px}.search input{width:100%}
+.prompt-search{margin:0 0 10px}.prompt-search input{height:40px}.prompt-search__empty{margin:4px 0 8px;text-align:center}.sides .side.hidden{display:none}
 .big{max-height:80vh;border-radius:14px;box-shadow:0 10px 50px #000}
-.helpimg{max-height:78vh;max-width:90vw;border-radius:12px}
 .cdq{display:flex;gap:6px;flex-wrap:wrap;max-width:360px}
 .cdq button{width:44px;height:44px;font-size:18px;font-weight:800}
 
@@ -146,7 +148,7 @@ select{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--l
 .clockrow{margin-top:6px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--mut)}
 .clockrow.warn{color:#ff6b6b;animation:pulse .9s infinite}.clockrow .sk{letter-spacing:2px;font-size:11px}
 .clockrow button{padding:2px 8px;font-size:12px;margin-left:auto}
-.gcard .nm small{display:block;color:#9aa1ad;font-size:10px}
+.gcard .nm small{display:block;color:#9aa1ad;font-size:11px}
 #menu button:disabled{opacity:.45;cursor:default;background:transparent}
 .clockrow .ct{color:var(--txt);font-size:14px}.clockrow.warn .ct{color:#ff6b6b}
 #preview .pvcap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,#000d);border-radius:0 0 12px 12px;font-size:13px;text-align:center}
@@ -167,7 +169,7 @@ select{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--l
 .fimg.land{width:76px;height:54px}
 .ftx{min-width:0;font-size:11px;line-height:1.25}
 .ftx b{display:block;font-size:12px}
-.ftx i{display:block;color:var(--acc);font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.ftx i{display:block;color:var(--acc);font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .ftx p{margin:0 0 1px;color:var(--mut)}
 @keyframes feedin{from{opacity:0;transform:translateX(-18px)}}
 
@@ -175,7 +177,6 @@ select{font:inherit;color:var(--txt);background:#15171c;border:1px solid var(--l
 button:focus-visible,input:focus-visible,.gcard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.danger{background:#b42323;border-color:transparent;color:#fff;font-weight:700}
 button.danger:hover{background:#cf2f2f}
-#toast{cursor:pointer}
 .modal{animation:popin .14s ease-out}
 @keyframes popin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.modal{animation:none}.gcard{transition:none}}
@@ -224,7 +225,7 @@ button.danger:hover{background:#cf2f2f}
   align-self: center;
   margin: 0 8px;
   color: var(--acc);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .1em;
 }
@@ -241,7 +242,7 @@ button.danger:hover{background:#cf2f2f}
 .peekbtn{flex:none;padding:5px 10px;font-size:12px;color:var(--mut)}
 .psrc{display:flex;align-items:center;gap:10px;margin:6px 0 12px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;background:#ffffff08;cursor:zoom-in}
 .psrc b{font-size:13px}
-.psrc i{color:var(--acc);font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-left:4px}
+.psrc i{color:var(--acc);font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-left:4px}
 .psrc span{display:block;color:var(--mut);font-size:12px;margin-top:1px}
 .pthumb{flex:none;width:36px;height:50px;border-radius:4px;background:#000 center/contain no-repeat}
 .pthumb.land{width:56px;height:38px}
@@ -304,6 +305,10 @@ body.compact .panel.opp{left:calc(var(--sx0)*1px + var(--padl)*var(--inv))!impor
 body.compact .panel.me{left:calc(var(--sx1)*1px - (var(--pw,150)*1px + var(--padr))*var(--inv))!important;top:auto!important;bottom:calc((1000 - var(--sy1))*1px + var(--padb)*var(--inv));transform-origin:0 100%}
 body.compact .panel .who{margin-bottom:2px;gap:5px;font-size:12px;white-space:nowrap}
 body.compact .panel .who .tag{font-size:10px}
+.seat-s{display:none}
+body.compact .seat-l{display:none}
+body.compact .seat-s{display:inline}   /* "P1 · T3": the whole tag fits the docked panel */
+body.compact .turnhint .hl{display:none}   /* "10 DP · 5 playable" on one line */
 body.compact .stat{margin:1px 0;gap:3px}
 body.compact .stat .lbl{width:20px;font-size:11px}
 body.compact .stat .val{flex:1;min-width:0;padding:0;font-size:22px}
@@ -321,21 +326,23 @@ body.compact .turnbtn{min-height:32px;margin-top:4px;padding:3px 6px;font-size:1
 body.compact .turnbtn small{display:none}
 body.compact .turnnote{margin-top:2px;font-size:10px}
 body.compact .panel .tag .tn{display:inline}
-body.compact .panel.me .turnnote{display:none}   /* the turn number is in the header row */
+body.compact .panel.me .turnnote:not(.hasHint){display:none}   /* the turn number is in the header row: only the hint stays */
+body.compact .panel.me .tnum,body.compact .panel.me .tsep{display:none}
+body.compact .turnhint{font-size:11px;line-height:1.3}
 body.compact .clockrow{margin-top:3px;gap:5px;font-size:11px}
 body.compact .clockrow .ct{font-size:12px}
 body.compact .clockrow button{min-height:28px;padding:1px 6px}
-body.compact #sidebar{display:none;width:270px;height:calc(100vh - 200px);min-height:140px;left:calc(var(--sx1)*1px - (270px + var(--padr))*var(--inv));top:calc(var(--sy0)*1px + var(--padt)*var(--inv));transform:scale(var(--inv));transform-origin:0 0;z-index:3500}
+body.compact #sidebar{display:none;width:270px;height:calc(100vh - 200px);height:calc(100dvh - 200px);min-height:140px;left:calc(var(--sx1)*1px - (270px + var(--padr))*var(--inv));top:calc(var(--sy0)*1px + var(--padt)*var(--inv));transform:scale(var(--inv));transform-origin:0 0;z-index:3500}
 body.compact.logopen #sidebar{display:flex}
 body.compact #feed{left:calc(var(--sx0)*1px + var(--padl)*var(--inv));top:calc(var(--sy0)*1px + (var(--padt) + 176px)*var(--inv));width:190px;transform:scale(var(--inv));transform-origin:0 0}
 body.compact #banner{transform:translateX(-50%) scale(calc(var(--inv)*.7));transform-origin:50% 0}
-#menu{max-height:calc(100vh - 12px);overflow-y:auto;overscroll-behavior:contain}
+#menu{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}
 body.compact #menu button{min-height:36px;padding:4px 12px}
-body.compact .big{max-height:calc(100vh - 16px);max-width:calc(100vw - 16px)}   /* a zoomed card gets the whole short screen */
+body.compact .big{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px)}   /* a zoomed card gets the whole short screen */
 body.compact #menu .mh{padding:3px 10px 4px}
 
 /* ================================================================ look and feel (one block: delete it to get the previous look back) ================================================================ */
-:root{--r-lg:18px;--line-soft:rgba(255,255,255,.09);--acc-glow:rgba(255,210,63,.35);--shadow-1:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.35)}
+:root{--tbl-r-lg:18px;--line-soft:rgba(255,255,255,.09);--acc-glow:rgba(255,210,63,.35);--shadow-1:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.35)}
 *{scrollbar-width:thin;scrollbar-color:#3a3f4b transparent}
 ::selection{background:rgba(255,210,63,.3)}
 button{background:linear-gradient(#272b34,#21242c);border-color:rgba(255,255,255,.14);transition:background .15s,border-color .15s,box-shadow .15s,transform .06s}
@@ -352,7 +359,20 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,2
 .panel{border-radius:14px;background:linear-gradient(180deg,rgba(25,28,36,.95),rgba(14,15,20,.95));box-shadow:var(--shadow-1)}
 .panel.active{border-color:var(--acc);box-shadow:0 0 0 1px rgba(255,210,63,.45),0 0 30px -4px var(--acc-glow),var(--shadow-1)}
 .stat .val{font-variant-numeric:tabular-nums}
+/* desktop panels are as tall as their content; yours stays anchored above the hand (docked phone panels have their own rules) */
+body:not(.compact) .panel{height:auto!important}
+body:not(.compact) .panel.me{top:auto!important;bottom:230px}
+body:not(.compact) .clockrow{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+body:not(.compact) .clockrow .ct{font-size:18px}
+body:not(.compact) .clockrow button{padding:5px 12px}
 #sidebar{border-radius:14px;box-shadow:var(--shadow-1)}
 #sidebar .tabs button.on{box-shadow:inset 0 -2px var(--acc)}
-.modal{border-radius:var(--r-lg);border-color:var(--line-soft);background:linear-gradient(180deg,#171a21,#12141a);box-shadow:0 30px 80px #000c}
+.modal{border-radius:var(--tbl-r-lg);border-color:var(--line-soft);background:linear-gradient(180deg,#171a21,#12141a);box-shadow:0 30px 80px #000c}
 #menu{border-radius:12px;box-shadow:0 16px 40px #000c}
+
+/* warnings by severity: a label (not only a colour) and a coloured edge */
+.modal.sev{border-width:2px}
+.modal .sevtag{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.modal.sev-lose{border-color:#ff5c5c}.modal.sev-lose .sevtag{color:#ff8b8b}
+.modal.sev-card{border-color:#ffb020}.modal.sev-card .sevtag{color:#ffc95c}
+.modal.sev-wasted{border-color:#8a94a3}.modal.sev-wasted .sevtag{color:#b8c0cc}
