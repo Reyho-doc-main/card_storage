@@ -1,0 +1,882 @@
+{
+ "voices": {
+  "Aak": {
+   "attack": "be489e83",
+   "click": "7afaebe7",
+   "destroyed": "51e98d6f",
+   "play": "fca1f1ae"
+  },
+  "Akafuyu": {
+   "attack": "2d557287",
+   "click": "c2d9e058",
+   "destroyed": "9af2b6e5",
+   "play": "d68fb0f9"
+  },
+  "Andreana": {
+   "attack": "4a01e028",
+   "click": "dbc4fa3a",
+   "destroyed": "7d6eb356",
+   "play": "ef34d62c"
+  },
+  "AngelinaMellowWish": {
+   "attack": "e1667459",
+   "auto": "acdf15c8",
+   "click": "90fefff1",
+   "destroyed": "cc0d3504",
+   "play": "78898047"
+  },
+  "April": {
+   "attack": "4ee592f8",
+   "auto": "f9a320f8",
+   "click": "18d278dd",
+   "destroyed": "e76d2fb7",
+   "play": "c3d05dfb"
+  },
+  "Aroma": {
+   "attack": "1e41ad74",
+   "click": "762fb645",
+   "destroyed": "1a625192",
+   "play": "41b03d0d"
+  },
+  "Ashlock": {
+   "attack": "66c6dfdb",
+   "click": "a89579f8",
+   "destroyed": "c04e5a64",
+   "play": "91d20ff3"
+  },
+  "Astesia": {
+   "attack": "3f36a4d7",
+   "auto": "67d7cedb",
+   "click": "62a2d761",
+   "destroyed": "9f25b86f",
+   "play": "5bb8f20a"
+  },
+  "Astgenne": {
+   "attack": "8a7bfa23",
+   "auto": "cee309d4",
+   "click": "0ddf2bf1",
+   "destroyed": "508e6fd8",
+   "play": "2f8c0eb8"
+  },
+  "AstgenneLightchaser": {
+   "attack": "a169f350",
+   "auto": "c3010f89",
+   "click": "430e5dee",
+   "destroyed": "cf276699",
+   "play": "2e59a15e"
+  },
+  "Ayerscarpe": {
+   "attack": "8f02501b",
+   "click": "59c03a1a",
+   "destroyed": "540610b0",
+   "play": "793cd2f2"
+  },
+  "Bagpipe": {
+   "attack": "e1c60594",
+   "click": "9c9b1e25",
+   "destroyed": "d8d38ee6",
+   "play": "ad6c8320"
+  },
+  "Bellone": {
+   "attack": "7cc343a7",
+   "auto": "aaae2dce",
+   "click": "a77f91c9",
+   "destroyed": "390b56ed",
+   "play": "0b9cede7"
+  },
+  "Blaze": {
+   "attack": "cf7a090d",
+   "auto": "057c502f",
+   "click": "cd4e913d",
+   "destroyed": "175b4162",
+   "play": "68a98cef"
+  },
+  "Blemishine": {
+   "attack": "e9914057",
+   "auto": "026ac7f6",
+   "click": "b04a0d0e",
+   "destroyed": "ecb3e6ca",
+   "play": "e7fd7fd6"
+  },
+  "BluePoison": {
+   "attack": "3e1803b9",
+   "click": "f4882a93",
+   "destroyed": "2ff401fa",
+   "play": "be833892"
+  },
+  "Breeze": {
+   "attack": "8178d5f5",
+   "click": "88b263c5",
+   "destroyed": "3f64e3fc",
+   "play": "214a7cb5"
+  },
+  "Bubble": {
+   "attack": "4d833484",
+   "click": "d9d2aa5b",
+   "destroyed": "dfb7f894",
+   "play": "44c2f94b"
+  },
+  "Catherine": {
+   "attack": "bd1a9c44",
+   "click": "0b10e7b9",
+   "destroyed": "39f8cb92",
+   "play": "43d72c35"
+  },
+  "Cement": {
+   "attack": "06714c33",
+   "auto": "15acbdd4",
+   "click": "f90de961",
+   "destroyed": "f9091622",
+   "play": "8048c692"
+  },
+  "CivilightEterna": {
+   "attack": "ec2a66c0",
+   "auto": "30fa5e9d",
+   "click": "f4a74348",
+   "destroyed": "52ba4991",
+   "play": "a4fcfa58"
+  },
+  "Coldshot": {
+   "attack": "71b0a135",
+   "click": "0c199199",
+   "destroyed": "a6570bb0",
+   "play": "db928432"
+  },
+  "Contrail": {
+   "attack": "1fb07778",
+   "click": "ba3b8f56",
+   "destroyed": "5b0e3cf8",
+   "play": "91ae7137"
+  },
+  "Conviction": {
+   "attack": "0d57cdda",
+   "click": "5c6b3754",
+   "destroyed": "80ba744d",
+   "play": "57c36447"
+  },
+  "Corroserum": {
+   "attack": "1583b705",
+   "click": "cf379bdb",
+   "destroyed": "64d89407",
+   "play": "5f76c0a2"
+  },
+  "Delphine": {
+   "attack": "3c51b475",
+   "click": "af489281",
+   "destroyed": "3f24591f",
+   "play": "28e4d8ce"
+  },
+  "Dorothy": {
+   "attack": "3656c50d",
+   "click": "d46094ab",
+   "destroyed": "1f49a4dd",
+   "play": "dd2c33df"
+  },
+  "Durnar": {
+   "attack": "0d63704f",
+   "click": "d35f5efc",
+   "destroyed": "53227d58",
+   "play": "4fd907ba"
+  },
+  "Enforcer": {
+   "attack": "39b43245",
+   "click": "560bb82a",
+   "destroyed": "a6c5ca50",
+   "play": "2eebbe59"
+  },
+  "Erato": {
+   "attack": "dd75cf3c",
+   "auto": "b3e6d80c",
+   "click": "d25e5614",
+   "destroyed": "1b130399",
+   "play": "3e041b1c"
+  },
+  "Eunectes": {
+   "attack": "5eb88861",
+   "auto": "9ac6e668",
+   "click": "cc0ad508",
+   "destroyed": "90b0aa62",
+   "play": "59f5b133"
+  },
+  "FangFireSharpened": {
+   "attack": "f9d76d06",
+   "auto": "3ab0d55d",
+   "click": "9242b5c8",
+   "destroyed": "21766f29",
+   "play": "c213b73d"
+  },
+  "Fartooth": {
+   "attack": "a4a5fb24",
+   "click": "d2a58e14",
+   "destroyed": "95cf632c",
+   "play": "8f8f44d9"
+  },
+  "Figurino": {
+   "attack": "9737d78b",
+   "auto": "fa542c63",
+   "click": "696e6943",
+   "destroyed": "a8ba1bfd",
+   "play": "fe50fc99"
+  },
+  "Firewhistle": {
+   "attack": "b7f76626",
+   "auto": "02c8c613",
+   "click": "5a75590d",
+   "destroyed": "751d6a4e",
+   "play": "70a9d063"
+  },
+  "Flint": {
+   "attack": "02287c80",
+   "auto": "a873ba14",
+   "click": "a9353cad",
+   "destroyed": "29a3d469",
+   "play": "63d3eacf"
+  },
+  "Folinic": {
+   "attack": "a9d24573",
+   "auto": "0caffdd9",
+   "click": "6631ebf0",
+   "destroyed": "80ace3fe",
+   "play": "a50f9c03"
+  },
+  "GavialInvincible": {
+   "attack": "b7f361ac",
+   "auto": "f1c32737",
+   "click": "61e16e06",
+   "destroyed": "a9cdae67",
+   "play": "c94089f9"
+  },
+  "Gladiia": {
+   "attack": "33e766bb",
+   "click": "88f7ba48",
+   "destroyed": "88e0509f",
+   "play": "06c24236"
+  },
+  "Glaucus": {
+   "attack": "82b28c2d",
+   "click": "3164b080",
+   "destroyed": "689c3e55",
+   "play": "65029ab6"
+  },
+  "Goldenglow": {
+   "attack": "3da4ae6f",
+   "auto": "5e00a765",
+   "click": "24212a6f",
+   "destroyed": "6d52223c",
+   "play": "2236b62c"
+  },
+  "Gracebearer": {
+   "attack": "f53d43f8",
+   "click": "c1dbe405",
+   "destroyed": "ec2e0e56",
+   "play": "082ef2d7"
+  },
+  "Grani": {
+   "attack": "d6527096",
+   "auto": "df93b5e2",
+   "click": "5793a624",
+   "destroyed": "49394f80",
+   "play": "bb030e2a"
+  },
+  "Gravel": {
+   "attack": "842b1d0b",
+   "auto": "239d2ff8",
+   "click": "59f55e17",
+   "destroyed": "fe7ce15e",
+   "play": "0c9178d2"
+  },
+  "Hadiya": {
+   "attack": "3a73dee8",
+   "click": "73818690",
+   "destroyed": "a95f7133",
+   "play": "982845be"
+  },
+  "Hellagur": {
+   "attack": "ea8e1d0a",
+   "click": "2fa42f40",
+   "destroyed": "252857f4",
+   "play": "2e84ea54"
+  },
+  "Hibiscus": {
+   "attack": "b7456886",
+   "auto": "476ad978",
+   "click": "8ded60d4",
+   "destroyed": "f431d3f8",
+   "play": "df70e6d7"
+  },
+  "Highmore": {
+   "attack": "5cd234ae",
+   "click": "e8f3d28b",
+   "destroyed": "2840c69d",
+   "play": "46af94bf"
+  },
+  "Hoederer": {
+   "attack": "91ce71e4",
+   "auto": "e8ad9186",
+   "click": "88112cf6",
+   "destroyed": "92032c63",
+   "play": "514ec5bf"
+  },
+  "Horn": {
+   "attack": "d29c8f37",
+   "click": "39dad543",
+   "destroyed": "2994dec9",
+   "play": "ffd0b746"
+  },
+  "HoshigumaBreacher": {
+   "attack": "4733ceb1",
+   "auto": "8bdd42fe",
+   "click": "d90af8f3",
+   "destroyed": "2a056a55",
+   "play": "8006f7e4"
+  },
+  "Hung": {
+   "attack": "2655c47a",
+   "auto": "07877e15",
+   "click": "c0b1e865",
+   "destroyed": "132f224b",
+   "play": "56d2d798"
+  },
+  "Ines": {
+   "attack": "b147625a",
+   "click": "ba33dd78",
+   "destroyed": "2ca4deb8",
+   "play": "17a8d806"
+  },
+  "Irene": {
+   "attack": "be34472a",
+   "click": "410e3585",
+   "destroyed": "6ab86b1b",
+   "play": "43ddd89f"
+  },
+  "JessicaLiberated": {
+   "attack": "cf45686a",
+   "click": "ca416e39",
+   "destroyed": "4394836c",
+   "play": "85ef0a09"
+  },
+  "Kafka": {
+   "attack": "1e3e0449",
+   "click": "6a993101",
+   "destroyed": "fdf72322",
+   "play": "b9ab902f"
+  },
+  "KaltsitEsperanta": {
+   "attack": "16c5fdfa",
+   "click": "cd428961",
+   "destroyed": "e9f7ce60",
+   "play": "f52ec280"
+  },
+  "Kirara": {
+   "attack": "3dcb6411",
+   "auto": "ccf2cf04",
+   "click": "3228628d",
+   "destroyed": "9bb51a11",
+   "play": "c32a0609"
+  },
+  "KirinYato": {
+   "attack": "3568748e",
+   "auto": "14fb3648",
+   "click": "7616d13d",
+   "destroyed": "59836d2e",
+   "play": "0ff367cf"
+  },
+  "KroosKeenGlint": {
+   "attack": "0f40ad46",
+   "click": "3cb4cd4f",
+   "destroyed": "6b3ccad3",
+   "play": "bfb9f8b2"
+  },
+  "LaPluma": {
+   "attack": "0e6e7696",
+   "auto": "70ede191",
+   "click": "b03055d6",
+   "destroyed": "e9d452bb",
+   "play": "3848319a"
+  },
+  "Lappland": {
+   "attack": "c62709f7",
+   "auto": "7d3d9cb5",
+   "click": "2eb7cd39",
+   "destroyed": "5b2a19b2",
+   "play": "6dfbebfe"
+  },
+  "LapplandDecadenza": {
+   "attack": "9e0d2217",
+   "auto": "35b4615e",
+   "click": "f5b49b95",
+   "destroyed": "8eed5902",
+   "play": "174fb751"
+  },
+  "Lava": {
+   "attack": "0bc25b89",
+   "auto": "b72f5ae3",
+   "click": "90021fe1",
+   "destroyed": "60d7b161",
+   "play": "c4ca00e0"
+  },
+  "Leonhardt": {
+   "attack": "6327b310",
+   "auto": "eac14833",
+   "click": "15dee67a",
+   "destroyed": "6cb2ccf2",
+   "play": "61109d5a"
+  },
+  "Lucilla": {
+   "attack": "88993ef3",
+   "click": "ff6e1e03",
+   "destroyed": "93901917",
+   "play": "74e099df"
+  },
+  "Lunacub": {
+   "attack": "2b259062",
+   "auto": "69c3a3e2",
+   "click": "d57a305a",
+   "destroyed": "4f4d2fba",
+   "play": "39072746"
+  },
+  "Lutonada": {
+   "attack": "d38699f1",
+   "auto": "24620dee",
+   "click": "d106e80e",
+   "destroyed": "f80339c6",
+   "play": "f53c85a3"
+  },
+  "Matoimaru": {
+   "attack": "847cd6b6",
+   "auto": "b5884bd0",
+   "click": "6723b487",
+   "destroyed": "0edba086",
+   "play": "193f18fc"
+  },
+  "Meteor": {
+   "attack": "49a02428",
+   "auto": "9ee80218",
+   "click": "756ddecf",
+   "destroyed": "9e6ad800",
+   "play": "011d1040"
+  },
+  "Mint": {
+   "attack": "b95106ae",
+   "click": "9c5b7fe5",
+   "destroyed": "8c45207e",
+   "play": "1eb1f99d"
+  },
+  "Mitm": {
+   "attack": "fbd48144",
+   "click": "14ee4c99",
+   "destroyed": "67bb8b43",
+   "play": "89c810a4"
+  },
+  "Mizuki": {
+   "attack": "7a01375a",
+   "click": "976465fb",
+   "destroyed": "56efdac7",
+   "play": "261b3e7d"
+  },
+  "Mlynar": {
+   "attack": "cb3292d1",
+   "auto": "41f0505b",
+   "click": "7b8ff517",
+   "destroyed": "9e990ca6",
+   "play": "6d33a231"
+  },
+  "Mon3tr": {
+   "attack": "74d52387",
+   "click": "4a7b6c9b",
+   "destroyed": "f592bc59",
+   "play": "7fe436fa"
+  },
+  "Mostima": {
+   "attack": "21bfd3bd",
+   "auto": "78cda9eb",
+   "click": "cc628b68",
+   "destroyed": "72e159f4",
+   "play": "7ddd0133"
+  },
+  "Mudrock": {
+   "attack": "5edb9bd7",
+   "click": "cbcbd718",
+   "destroyed": "2999e0ae",
+   "play": "70c39d55"
+  },
+  "Muelsyse": {
+   "attack": "70d18fb8",
+   "click": "2fc99194",
+   "destroyed": "cbad678c",
+   "play": "7785ca9c"
+  },
+  "Myrtle": {
+   "attack": "8d9697af",
+   "click": "1f1a3c22",
+   "destroyed": "10f54311",
+   "play": "8d7a9f6d"
+  },
+  "Narantuya": {
+   "attack": "e2300f9c",
+   "click": "8f237a11",
+   "destroyed": "e19ea028",
+   "play": "1fa1783f"
+  },
+  "Nearl": {
+   "attack": "a362e9a1",
+   "auto": "1d115414",
+   "click": "88841732",
+   "destroyed": "3be02078",
+   "play": "682625c1"
+  },
+  "NearlRadiant": {
+   "attack": "86e7af74",
+   "click": "9e1ed3ea",
+   "destroyed": "298e950a",
+   "play": "3cc2c5ab"
+  },
+  "Necrass": {
+   "attack": "a5999707",
+   "auto": "731d8bfb",
+   "click": "bc3540af",
+   "destroyed": "d4909353",
+   "play": "847ede11"
+  },
+  "Nightmare": {
+   "attack": "452c40ee",
+   "click": "29ddfce5",
+   "destroyed": "ac0708cd",
+   "play": "51c6b148"
+  },
+  "Odda": {
+   "attack": "41f5ca11",
+   "auto": "b8a3ada6",
+   "click": "6da6804b",
+   "destroyed": "18c348f3",
+   "play": "ba1ca32e"
+  },
+  "Passenger": {
+   "attack": "e50e8929",
+   "click": "47097c2e",
+   "destroyed": "7c5a57fa",
+   "play": "41df1d60"
+  },
+  "Penance": {
+   "attack": "75660fb7",
+   "click": "fb9a2f98",
+   "destroyed": "53884bda",
+   "play": "862444ca"
+  },
+  "PerfumerDistilled": {
+   "attack": "ae8b7754",
+   "click": "2c0fe181",
+   "destroyed": "2f38293f",
+   "play": "522dc2e6"
+  },
+  "Phantom": {
+   "attack": "3ed21311",
+   "auto": "62ba26e9",
+   "click": "dfb31215",
+   "destroyed": "740baa02",
+   "play": "d53ecb55"
+  },
+  "Philae": {
+   "attack": "e379dc87",
+   "click": "94469ea5",
+   "destroyed": "66895bc4",
+   "play": "5b877a49"
+  },
+  "Pinecone": {
+   "attack": "cb6da9ac",
+   "auto": "0cefebda",
+   "click": "3e445d61",
+   "destroyed": "9afa447a",
+   "play": "5d25c086"
+  },
+  "Provence": {
+   "attack": "8892169f",
+   "auto": "c234b04b",
+   "click": "8fcce695",
+   "destroyed": "4fd08484",
+   "play": "471c243e"
+  },
+  "Puzzle": {
+   "attack": "64c87781",
+   "click": "01019cc0",
+   "destroyed": "e645586d",
+   "play": "7c88cc17"
+  },
+  "Raidian": {
+   "attack": "67e24aca",
+   "click": "98070e88",
+   "destroyed": "100954f1",
+   "play": "e5d8f365"
+  },
+  "Ray": {
+   "attack": "e873b357",
+   "click": "4846cf31",
+   "destroyed": "bd80c0b7",
+   "play": "ca201e54"
+  },
+  "Reed": {
+   "attack": "4a69818b",
+   "auto": "a217d9ae",
+   "click": "e26b9cfc",
+   "destroyed": "203bb6e5",
+   "play": "bdf8f0fe"
+  },
+  "ReedFlameShadow": {
+   "attack": "fd56092f",
+   "auto": "48c8081b",
+   "click": "bd493ccd",
+   "destroyed": "2e9893a4",
+   "play": "2206e049"
+  },
+  "Roberta": {
+   "attack": "9e69e128",
+   "auto": "57c7368b",
+   "click": "2e4e5d51",
+   "destroyed": "7eaf826b",
+   "play": "19da4c68"
+  },
+  "Rockrock": {
+   "attack": "d0b3247c",
+   "click": "8c44f222",
+   "destroyed": "0757a227",
+   "play": "66049492"
+  },
+  "Rosmontis": {
+   "attack": "2dd38c02",
+   "auto": "a7bd6d7d",
+   "click": "7e27cca6",
+   "destroyed": "f2dcb142",
+   "play": "5be4376b"
+  },
+  "Saga": {
+   "attack": "a4de0575",
+   "click": "5c0fb8ef",
+   "destroyed": "03cd961a",
+   "play": "c443ab44"
+  },
+  "Saileach": {
+   "attack": "ecb5644d",
+   "auto": "d2509ab9",
+   "click": "a621451a",
+   "destroyed": "a1bd36a0",
+   "play": "9cbca660"
+  },
+  "Savage": {
+   "attack": "a137d314",
+   "click": "f11f754d",
+   "destroyed": "564e321c",
+   "play": "126db7ed"
+  },
+  "Schwarz": {
+   "attack": "67a89951",
+   "auto": "22783468",
+   "click": "f5cf1fd0",
+   "destroyed": "03f621ae",
+   "play": "97de9593"
+  },
+  "Shamare": {
+   "attack": "ff4133c5",
+   "click": "645e7ec5",
+   "destroyed": "7e05d57f",
+   "play": "9bd65648"
+  },
+  "Siege": {
+   "attack": "bc1405af",
+   "auto": "452d832a",
+   "click": "0068189e",
+   "destroyed": "b26be749",
+   "play": "010b2b70"
+  },
+  "SilverashReignfrost": {
+   "attack": "85a4fd6f",
+   "auto": "cb5368d4",
+   "click": "5b32509a",
+   "destroyed": "3e6905aa",
+   "play": "ad4adb7b"
+  },
+  "Skadi": {
+   "attack": "86b9a5fe",
+   "auto": "9020e4a9",
+   "click": "46dfb9e1",
+   "destroyed": "3c9700e3",
+   "play": "8432517d"
+  },
+  "Skybox": {
+   "attack": "7dc65903",
+   "click": "59bd61bd",
+   "destroyed": "56e780d8",
+   "play": "73765ce5"
+  },
+  "Sora": {
+   "attack": "1e23386a",
+   "click": "7c035500",
+   "destroyed": "b931afad",
+   "play": "07585e2b"
+  },
+  "Specter": {
+   "attack": "0adf5743",
+   "auto": "f2cb6295",
+   "click": "ebc729c7",
+   "destroyed": "3e0423af",
+   "play": "9b63b1c3"
+  },
+  "SpecterUnchained": {
+   "attack": "e3672c7f",
+   "auto": "39b745a1",
+   "click": "fd09ff0f",
+   "destroyed": "d970b8fd",
+   "play": "3f839621"
+  },
+  "Stainless": {
+   "attack": "6dcecf14",
+   "click": "d8f37831",
+   "destroyed": "42b0712d",
+   "play": "8842a808"
+  },
+  "Surfer": {
+   "attack": "93e02540",
+   "click": "1321104a",
+   "destroyed": "39c18539",
+   "play": "2ccf409b"
+  },
+  "Sussurro": {
+   "attack": "63238bae",
+   "auto": "8a0c8d21",
+   "click": "3551c008",
+   "destroyed": "a43a25aa",
+   "play": "e8eae195"
+  },
+  "Texas": {
+   "attack": "ecf5fcd4",
+   "auto": "76a4d126",
+   "click": "401fdbfe",
+   "destroyed": "e081104a",
+   "play": "c30d7e14"
+  },
+  "TexasOmertosa": {
+   "attack": "475d42df",
+   "auto": "f6b4ec75",
+   "click": "0534bd07",
+   "destroyed": "03738185",
+   "play": "f7aca593"
+  },
+  "ThornsLodestar": {
+   "attack": "0d7048c0",
+   "auto": "dabd4c8f",
+   "click": "bd246025",
+   "destroyed": "2212b1ca",
+   "play": "95dad317"
+  },
+  "TinMan": {
+   "attack": "39c4949f",
+   "click": "78ea601a",
+   "destroyed": "ccf1462c",
+   "play": "16cdac6f"
+  },
+  "Ulpianus": {
+   "attack": "b4ed1c7e",
+   "click": "b9607aaf",
+   "destroyed": "b1378d04",
+   "play": "0ea4fa64"
+  },
+  "Underflow": {
+   "attack": "2358ba7f",
+   "click": "f32f26d8",
+   "destroyed": "79effde9",
+   "play": "b9f5b450"
+  },
+  "Vendela": {
+   "attack": "a757ca75",
+   "click": "e86a1dbb",
+   "destroyed": "2bbdc117",
+   "play": "c781cfed"
+  },
+  "Vermeil": {
+   "attack": "c9aba86e",
+   "auto": "3d32332b",
+   "click": "a3e6d9fc",
+   "destroyed": "ceb282ec",
+   "play": "066f2608"
+  },
+  "Vigil": {
+   "attack": "f36d26bf",
+   "auto": "5ed32a66",
+   "click": "56a64ac8",
+   "destroyed": "78eadc88",
+   "play": "21af07f1"
+  },
+  "Vigna": {
+   "attack": "2607900a",
+   "click": "3dbb5930",
+   "destroyed": "a7c12c66",
+   "play": "4fc385a2"
+  },
+  "VinaVictoria": {
+   "attack": "15cc55fd",
+   "click": "bfd50c2d",
+   "destroyed": "4bf6ba8a",
+   "play": "c41cd2b7"
+  },
+  "Viviana": {
+   "attack": "b2d5a011",
+   "auto": "b92ad0ac",
+   "click": "6ee6ae8a",
+   "destroyed": "576262bb",
+   "play": "ebebe970"
+  },
+  "Vulcan": {
+   "attack": "9300aaed",
+   "auto": "093f9c44",
+   "click": "a1bebbfa",
+   "destroyed": "692e2c21",
+   "play": "2b127a38"
+  },
+  "Vulpisfoglia": {
+   "attack": "cf9be00e",
+   "auto": "548c1004",
+   "click": "52e6705d",
+   "destroyed": "7cba490d",
+   "play": "3d6bf6ae"
+  },
+  "W": {
+   "attack": "fe0ac605",
+   "auto": "988611e4",
+   "click": "c77a381f",
+   "destroyed": "846e23d2",
+   "play": "b70ef38f"
+  },
+  "Weedy": {
+   "attack": "5d5e0bd9",
+   "click": "5f40d032",
+   "destroyed": "96e6f999",
+   "play": "7f85875d"
+  },
+  "Whislash": {
+   "attack": "2b376b15",
+   "auto": "7771488b",
+   "click": "52fa7689",
+   "destroyed": "9bd7face",
+   "play": "a8f3e748"
+  },
+  "Whisperain": {
+   "attack": "221dc6b2",
+   "auto": "3b779800",
+   "click": "c712d3e3",
+   "destroyed": "1b7a2036",
+   "play": "a9b6644f"
+  },
+  "WildMane": {
+   "attack": "9ef543b1",
+   "auto": "e32a273e",
+   "click": "72e1b2f4",
+   "destroyed": "bf363037",
+   "play": "26e5d0a6"
+  },
+  "Wulfenite": {
+   "attack": "54b97849",
+   "click": "c436222f",
+   "destroyed": "6cfe3d0e",
+   "play": "5ca948b6"
+  }
+ }
+}
