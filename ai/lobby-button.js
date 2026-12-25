@@ -9,17 +9,21 @@
   const FLAG = '__TACG_AI_LOBBY__', ID = 'lbAI';
   if (window[FLAG]) return;
   window[FLAG] = true;
-  /* The AI plays the main game only: it is never offered in rooms of the beta version. The models are loaded from the folder this file was loaded from. */
+  /* Rooms of the main game get every level; rooms of the beta version get the levels the server searches for (Extreme). The models are loaded from the folder this file was loaded from. */
   const BASE = window.TACG_AI_BASE || (SCRIPT ? SCRIPT.src.replace(/[^/]*$/, '') : '');
   const baseFor = () => BASE;
-  const offeredHere = () => !(S && S.version === 'beta') && window.TACG_AI_PROD !== false;
+  const inBeta = () => !!(S && S.version === 'beta');
+  const offeredHere = () => window.TACG_AI_PROD !== false;
+  const mirrorsDeck = () => inBeta() && !!S.settings && S.settings.format === 'constructed';   // the server gives the AI a copy of the host's deck
+  const levelsHere = index => (inBeta() ? index.levels.filter(l => l.serverSearch) : index.levels);
+  const noteFor = level => [level.note, mirrorsDeck() ? 'Plays a copy of your deck.' : ''].filter(Boolean).join(' ');
   const STATUS = { loading: 'Loading AI…', waiting: 'AI is in the room', thinking: 'AI is playing…' };
 
   const STYLE = `
     /* Matches the game page's room screen (the "Excluded cards" row pattern). Every colour is a page design token with the old value as fallback, so it also fits an older page. */
     #${ID} { display: block; margin: 20px 0 0; border: 1px solid var(--c-border, var(--line, rgba(255,255,255,.18))); border-radius: var(--r-md, 5px); font-family: var(--ff-body, inherit); }
     #${ID} .ai-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; margin: 0; padding: 0 14px 0 15px; border: 0; border-radius: var(--r-md, 5px); background: none; color: var(--c-text, inherit); font: 500 14px/1.2 var(--ff-body, inherit); text-align: left; cursor: pointer; }
-    #${ID} .ai-head:hover:not(:disabled) { background: rgba(255,255,255,.03); }
+    @media (hover: hover) { #${ID} .ai-head:hover:not(:disabled) { background: rgba(255,255,255,.03); } }
     #${ID} .ai-head:disabled { cursor: default; }
     #${ID} .ai-head:focus-visible, #${ID} .ai-level:focus-visible { outline: 2px solid var(--c-accent, var(--acc, #ffd23f)); outline-offset: -2px; }
     #${ID} .ai-state { margin-left: auto; max-width: 62%; font: 400 12px/1.3 var(--ff-body, inherit); text-align: right; color: var(--c-text-muted, var(--mut, #9aa1ad)); }
@@ -31,7 +35,7 @@
     #${ID} .ai-levels { display: flex; flex-direction: column; border-top: 1px solid var(--c-border, var(--line, rgba(255,255,255,.18))); }
     #${ID} .ai-level { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; margin: 0; padding: 0 15px; border: 0; border-top: 1px solid var(--c-border, var(--line, rgba(255,255,255,.18))); border-radius: 0; background: none; color: var(--c-text, inherit); font: 400 13px/1.2 var(--ff-body, inherit); text-align: left; cursor: pointer; }
     #${ID} .ai-level:first-child { border-top: 0; }
-    #${ID} .ai-level:hover:not(:disabled) { background: rgba(255,255,255,.04); }
+    @media (hover: hover) { #${ID} .ai-level:hover:not(:disabled) { background: rgba(255,255,255,.04); } }
     #${ID} .ai-level:disabled { opacity: .6; cursor: default; }
     #${ID} .ai-level small { padding: 4px 8px; border-radius: 4px; background: #302d1b; color: var(--c-accent, var(--acc, #ffd23f)); font: 500 10px/1 var(--ff-body, inherit); letter-spacing: .06em; text-transform: uppercase; }
     #${ID} .ai-name { display: flex; flex-direction: column; gap: 3px; text-align: left; }
@@ -48,9 +52,10 @@
     #${ID}Boost .ai-boost-text { display: flex; flex-direction: column; gap: 1px; }
     #${ID}Boost .ai-boost-text b { font-weight: 500; }
     #${ID}Boost .ai-boost-text span { color: var(--c-text-muted, var(--mut, #9aa1ad)); }
+    #${ID}Boost .ai-boost-text span.hidden { display: none; }
     @media (prefers-reduced-motion: reduce) { #${ID} .ai-caret, #${ID} .ai-fold, #${ID}Boost .ai-switch, #${ID}Boost .ai-switch::after { transition: none; } }`;
 
-  let bot = null, botRoom = null, botBoost = false, scriptsReady = null, scriptsBase = null, ui = null, shownBase = null, resumed = null;
+  let bot = null, botRoom = null, botBoost = false, scriptsReady = null, scriptsBase = null, ui = null, shownList = null, resumed = null;
   /* The AI lives in this tab, so reloading the page kills it, but its seat in the room stays (the server keeps the seat and its token while a player is disconnected).
      The token is kept in sessionStorage (this tab only, gone when the tab is closed) so that the AI can take its seat back after a reload. */
   const KEY = 'tacg.ai.' + ID;
@@ -66,11 +71,11 @@
     const script = el('script', { src: base + src, onload: resolve, onerror: () => reject(new Error('Could not load ' + src)) });
     document.head.appendChild(script);
   });
-  /* the AI scripts define globals (features, model, bot), so one page can only hold one version of them. extreme-decide.js is only for Boost: when it cannot be loaded the AI still plays. */
+  /* the AI scripts define globals (features, model, bot), so one page can only hold one version of them. extreme-decide.js is only for Boost and extreme-sanity.js only for Extreme: when either cannot be loaded the AI still plays. */
   const loadAll = base => {
     if (window.__TACG_AI_SCRIPTS__ && window.__TACG_AI_SCRIPTS__ !== base) return Promise.reject(new Error('reload the page to load the AI again'));
     window.__TACG_AI_SCRIPTS__ = base; scriptsBase = base;
-    return scriptsReady || (scriptsReady = load(base, 'cardfacts.js').then(() => load(base, 'tactics.js')).then(() => load(base, 'features.js')).then(() => load(base, 'model.js')).then(() => load(base, 'extreme-decide.js').catch(() => null)).then(() => load(base, 'bot-client.js')).catch(e => { scriptsReady = null; scriptsBase = null; window.__TACG_AI_SCRIPTS__ = null; throw e; }));
+    return scriptsReady || (scriptsReady = load(base, 'cardfacts.js').then(() => load(base, 'tactics.js')).then(() => load(base, 'features.js')).then(() => load(base, 'model.js')).then(() => load(base, 'extreme-decide.js').catch(() => null)).then(() => load(base, 'extreme-sanity.js').catch(() => null)).then(() => load(base, 'bot-client.js')).catch(e => { scriptsReady = null; scriptsBase = null; window.__TACG_AI_SCRIPTS__ = null; throw e; }));
   };
 
   let styled = false; const ensureStyle = () => { if (!styled) { styled = true; document.head.appendChild(el('style', { textContent: STYLE })); } };
@@ -102,9 +107,10 @@
 
   function renderLevels(index) {
     ui.levels.textContent = '';
-    for (const level of index.levels) {
-      const button = el('button', { type: 'button', className: 'ai-level' }, el('span', { className: 'ai-name' }, el('span', { textContent: level.label }), ...(level.note ? [el('span', { className: 'ai-note', textContent: level.note })] : [])));
-      if (level.note) button.title = level.note;
+    for (const level of levelsHere(index)) {
+      const note = noteFor(level);
+      const button = el('button', { type: 'button', className: 'ai-level' }, el('span', { className: 'ai-name' }, el('span', { textContent: level.label }), ...(note ? [el('span', { className: 'ai-note', textContent: note })] : [])));
+      if (note) button.title = note;
       if (level.id === index.default) button.append(el('small', { textContent: 'recommended' }));
       button.dataset.level = level.id; button.onclick = () => startBot(level.id);
       ui.levels.appendChild(button);
@@ -129,13 +135,22 @@
   /* the page keeps its own seat in `session` (app.js); its token never leaves this browser except to the game server */
   const hostToken = room => (typeof session !== 'undefined' && session && session.code === room ? session.token : undefined);
 
+  /* ---- the player's setting "Auto use CPU" (Game settings, kept on this device): Boost starts by itself ---- */
+  const prefs = () => { try { return window.TacgPrefs && window.TacgPrefs.shared ? window.TacgPrefs.shared() : null; } catch { return null; } };
+  const autoCpu = () => { const p = prefs(); return !!(p && p.get('autoCpu') === true); };
+  let watchingPrefs = false;
+  function watchPrefs() {   // the setting changed during a game: Boost follows it
+    const p = prefs(); if (watchingPrefs || !p || typeof p.onChange !== 'function') return; watchingPrefs = true;
+    p.onChange((key, value) => { if (key === 'autoCpu' && bot && botBoost && !boostUi.busy && boostUi.on !== (value === true)) { boostUi.busy = true; renderBoost(); Promise.resolve(bot.setBoost(value === true)).catch(() => {}).finally(() => { boostUi.busy = false; renderBoost(); }); } });
+  }
+
   /* ---- Boost: lend this computer to the Extreme AI, switched on and off during the game only ---- */
   const boostUi = { on: false, busy: false, why: '' }; let boostBox = null;
   function onBoostChange(ev) { boostUi.on = !!ev.on; boostUi.busy = false; boostUi.why = ev.why || ''; renderBoost(); }
   function buildBoost() {
     if (boostBox) return;
     ensureStyle();
-    const button = el('button', { type: 'button', className: 'ai-switch', id: ID + 'BoostSwitch', ariaLabel: 'Boost: let this computer help the AI think' });
+    const button = el('button', { type: 'button', className: 'ai-switch', id: ID + 'BoostSwitch', ariaLabel: 'Boost' });
     button.setAttribute('role', 'switch');
     const title = el('b'), detail = el('span');
     const root = el('div', { id: ID + 'Boost', className: 'hidden' }, button, el('span', { className: 'ai-boost-text' }, title, detail));
@@ -147,7 +162,8 @@
     const { root, button, title, detail } = boostBox;
     button.setAttribute('aria-checked', String(boostUi.on)); button.disabled = boostUi.busy;
     title.textContent = 'Boost' + (boostUi.on ? ': on' : '');
-    detail.textContent = boostUi.busy ? 'Starting the search on this computer\u2026' : boostUi.why ? 'Not available: ' + boostUi.why : boostUi.on ? 'This computer is helping the AI think.' : 'Let this computer help the AI think deeper.';
+    detail.textContent = boostUi.busy ? '\u2026' : boostUi.why ? 'Not available' : '';   // no explanation: the switch says what it is
+    detail.classList.toggle('hidden', !detail.textContent);
     root.classList.remove('hidden');
   }
   /* shown only while a game with an Extreme AI is on (not in the lobby, not afterwards) */
@@ -163,12 +179,13 @@
     if (ui) { setBusy(true); setOpen(false); ui.state.textContent = STATUS.loading; }
     if (!session && S.searching) send({ t: 'search', on: false });
     const base = baseFor(), room = S.code, entry = ((indexes[base] || {}).levels || []).find(l => l.id === level) || {};
+    watchPrefs();
     const proof = hostToken(room);   // the host's own seat token: how the server knows this AI was started from the host's page (Extreme is only helped then)
     loadAll(base).then(() => {
       if (!S || S.code !== room) return onStatus('stopped');
-      botRoom = room; botBoost = !!entry.boost; boostUi.on = false; boostUi.busy = false; boostUi.why = '';
+      botRoom = room; botBoost = !!entry.boost && !inBeta();   // the beta is searched by the server only boostUi.on = false; boostUi.busy = false; boostUi.why = '';
       bot = TACGBot.start({ server: (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host, room, session: session || undefined, model: base, level, hostToken: proof,
-        boost: entry.boost ? { workerUrl: location.origin + '/extreme-worker.js', onChange: onBoostChange } : undefined,
+        boost: botBoost ? { workerUrl: location.origin + '/extreme-worker.js', onChange: onBoostChange, auto: autoCpu() } : undefined,
         onStatus: o => onStatus(o.state, o.text), onSession: s => saved.set({ code: s.code, token: s.token, level }) });
     }).catch(e => onStatus('error', e.message));
   }
@@ -201,16 +218,18 @@
     return chosen.every(id => known.has(id) && verified.has(id));
   }
 
-  /* shown to the host of a room with a free seat (or with the AI in it), while Advanced is open */
+  /* shown to the host of a room with a free seat (or with the AI in it), while Advanced is open (always on a phone) */
   function sync() {
     if (!build()) return;
     const base = baseFor(), offered = offeredHere();
     if (offered) fetchIndex(base);
     const index = offered ? indexes[base] : null;
-    if (index && shownBase !== base) { renderLevels(index); shownBase = base; }
+    const shown = [base, inBeta(), mirrorsDeck()].join('|');   // the list differs between the game versions and formats
+    if (index && shownList !== shown) { renderLevels(index); shownList = shown; }
     const advanced = document.getElementById('lbAdv'), advancedOpen = !advanced.classList.contains('hidden');
     const isHost = S && !spec && me === S.host, seatFree = S && !(S.filled[0] && S.filled[1]);
-    const show = !!index && advancedOpen && isHost && (seatFree || !!bot) && packsKnown(index);
+    const phone = typeof matchMedia === 'function' && matchMedia('(max-width: 760px), (max-height: 540px) and (orientation: landscape)').matches;   // no need to find Advanced first
+    const show = !!index && (advancedOpen || phone) && isHost && (seatFree || !!bot) && packsKnown(index);
     ui.root.classList.toggle('hidden', !show);
     if (!show) setOpen(false);
   }
@@ -220,6 +239,7 @@
     const original = renderLobby;
     renderLobby = function () { original.apply(this, arguments); sync(); resume(); };
     setInterval(() => { if (bot && (!S || S.code !== botRoom || spec)) stopBot(); else resume(); syncBoost(); }, 1000);
+    watchPrefs();
     if (S) sync();   // this file can be injected after the room's first state arrived: show the panel now, not at the next re-render
   }
 
