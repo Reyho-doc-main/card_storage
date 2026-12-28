@@ -1,4 +1,5 @@
 {"rules":{
+"Foretell":{"kind":"keyword","section":"Where Sami Sleeps Keywords","text":"Look at the top card of your deck. You may place it on the bottom of your deck.","notes":["\"Foretold\" means you have already used an ability that lets you Foretell this turn."]},
 "Taunt":{"kind":"keyword","section":"Card Keywords","text":"This card must be attacked before all other non-taunt targets if possible."},
 "Silence":{"kind":"keyword","section":"Card Keywords","text":"The specified card's ability cannot be used."},
 "Neutralise":{"kind":"keyword","section":"Card Keywords","text":"Send the specified card(s) to the neutralised pile.","notes":["Neutralising does not count as destroying or discarding."]},
@@ -316,5 +317,19 @@
 "quest_doesnthurttobeprepared":["Passive"],
 "quest_closetodeathorlife":["Instant","Passive"],
 "quest_arts":["Passive","Active"],
-"quest_army":["Sleeping","React"]
+"quest_army":["Sleeping","React"],
+"main_qanipalaat":["Passive","Hovering","Manual","Foretell"],
+"main_gitano":["Active","Foretell","Manual"],
+"main_valarqvin":["Instant","Foretell","Passive"],
+"main_typhon_sami":["Auto","Refresh","React","Countdown"],
+"main_bibeak":["Passive","Helidrop","Overwhelm","Auto","Raid"],
+"main_surtr_sami":["Manual","Rescue","Remember","Auto","Silence"],
+"main_muelsyse_sami":["Active","Foretell","Manual"],
+"extra_soaringdragon":["Passive","Helidrop","Auto","Remember"],
+"location_samivilinn":["Passive","Foretell","Active","Refresh","Manual"],
+"main_angelina_sami":["Manual","Instant","Foretell"],
+"main_santalla":["Active","Foretell","Manual","Refresh"],
+"location_thestargate":["Auto","Neutralise","Active"],
+"location_thefoehnhotlands":["Instant","Neutralise","Active","Passive"],
+"main_magallan":["Manual","Obtain"]
 }}

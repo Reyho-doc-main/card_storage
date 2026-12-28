@@ -97,7 +97,7 @@ def main():
                 continue
             rel = img.split('?')[0]
             stem = os.path.splitext(os.path.basename(rel))[0]
-            if stem not in hashes:
+            if os.path.dirname(rel) != 'cards' or stem not in hashes:
                 continue
             item = {'img': hashes[stem]}
             if keep_key and isinstance(e.get('key'), str) and e['key']:
