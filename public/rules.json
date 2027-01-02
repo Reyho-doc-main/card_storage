@@ -262,7 +262,6 @@
 "location_miliarium":["Passive"],
 "location_carnevale":["Passive","Countdown"],
 "location_baizao":["Auto","Charge","Ageless"],
-"extra_blankcanvas":["Passive","Overwhelm"],
 "main_zhuangfangyi":["Manual","Countdown"],
 "main_perlica":["Passive","Auto"],
 "main_ember":["Passive","Taunt"],
